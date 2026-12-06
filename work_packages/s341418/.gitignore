@@ -1,0 +1,9 @@
+.venv*/
+external/
+assets/
+__pycache__/
+.pytest_cache/
+*.pyc
+*.lockfile
+runs/**/checkpoints/
+pilot/**/checkpoints/

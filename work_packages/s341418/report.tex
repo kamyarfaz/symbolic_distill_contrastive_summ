@@ -1,0 +1,11 @@
+% PENDING: final runs and source-based interpretations.
+\paragraph{MLE size and factual-error study.}
+The s341418 package implements human-reference maximum-likelihood adaptation of
+FLAN-T5-small and FLAN-T5-base. Its fixed protocol uses 159 training dialogues,
+20 development dialogues and 20 held-out contrast dialogues after exclusion of
+one exact overlap with the 819-item test set. Checkpoint selection uses development
+AlignScore only. E1 measures quality, resources and source-length groups; E2
+measures normalized conditional-likelihood preference across 60 contrast pairs,
+with dialogue-cluster confidence intervals and lexical/length analyses.
+Final numerical results and example interpretations are PENDING; no experiment
+result is claimed by this draft.
