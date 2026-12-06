@@ -5,8 +5,9 @@
 - **Member order:** s341418 → s351677 → s364094 → s360905 → s359602
 - **Revised:** 6 December 2026
 - **Independent work starts:** 6 December 2026, for all five members
-- **Individual packages due:** 26 December 2026
-- **Final internal deadline:** **30 December 2026, 18:00 Europe/Rome**
+- **Individual packages due:** **12 December 2026, 18:00 Europe/Rome**
+- **Target for the complete project:** **15 December 2026, 18:00 Europe/Rome**
+- **Recovery deadline if required work is blocked:** **18 December 2026, 18:00 Europe/Rome**
 
 ## 1. Working arrangement
 
@@ -16,15 +17,29 @@ Each person owns an end-to-end study: local data loading, their method, experime
 
 Everyone follows the fixed protocol in this document and exports results in the same format. The final team report combines the completed packages. That final assembly is shared work; it does not prevent anyone from completing their individual study independently.
 
-### Changes from the 5 December plan
+### Quick assignment map
 
-- s341418 owns the complete MLE study instead of being responsible for preparing inputs for everyone.
-- s351677 owns the complete SeqDistill study.
-- s364094 and s360905 own complete MarginContrast and PairContrast studies respectively, including their own scoring.
-- s359602 owns a standalone frozen-model benchmark and metric analysis; their work does not require the other four members' predictions.
-- E1 remains a student-size/efficiency study.
-- **E2 becomes a factual-error stress study using existing positive/negative pairs.** This replaces the earlier plan to wait for a newly generated negative-training corpus. New negative generation is optional future work.
-- The earlier shared-data handoffs, central evaluation bottleneck and serial prerequisites are removed. This revision supersedes the assignments and dates in the earlier PDF plan.
+| Order | Student | Independent study | Required model runs | Package due |
+| --- | --- | --- | --- | --- |
+| 1 | **s341418** | MLE; source-length analysis; factual-error preference | Small + base fine-tuning | **12 Dec** |
+| 2 | **s351677** | SeqDistill; output-length analysis; factual-error preference | Small + base fine-tuning | **12 Dec** |
+| 3 | **s364094** | MarginContrast; loss implementation; margin analysis | Small + base fine-tuning | **12 Dec** |
+| 4 | **s360905** | PairContrast; representation objective; representation/preference analysis | Small + base fine-tuning | **12 Dec** |
+| 5 | **s359602** | Frozen-model benchmark; metric disagreement; label audit | Small + base inference only | **12 Dec** |
+
+Everyone contributes implementation, experiments and analysis to **both E1 and E2**, then supplies their own report text and contribution statement. Target workload is **40 focused hours each**, including shared final assembly; unattended computation is additional. Equal effort is an estimate, reviewed on 8 and 11 December.
+
+**15 December is the planned finish.** Use 16–18 December only to recover missing required work, not to add experiments. This revision supersedes all previous dates, including the earlier PDF plan. The professor's official submission rule remains separate.
+
+### How each student should use this file with AI
+
+1. Give the AI **this entire Markdown file**, not just the task table. Copy the prompt under your own student ID in Section 5.
+2. Give it access to the team repository and, if available, `Projects2026-2027.pdf` and `2025.coling-main.302.pdf`. These PDFs are in the project workspace but are not assumed to be tracked in Git. The paper link is in Section 9.
+3. Have the AI implement **only your package**, following Sections 4 and 6. It must create the command interface described here; those commands are planned deliverables and do not exist yet.
+4. Provide your available computing environment. The AI can prepare code and documentation while downloads or GPU access are being arranged. It must identify unavailable resources and give exact remaining commands, rather than claim an unexecuted experiment succeeded.
+5. Read and understand the implementation, review genuine outputs and complete your contribution statement. AI assistance does not replace the professor's requirement that you explain your own work and the project at the oral discussion.
+
+Each package needs only existing repository data, public model/evaluator downloads and its owner's compute access. It must not import another student's package or require a teammate's checkpoint, data conversion or metric service. Local adapters may reuse upstream code with attribution.
 
 ## 2. Professor's requirements
 
@@ -42,7 +57,7 @@ Everyone follows the fixed protocol in this document and exports results in the 
 
 The grading categories are report (2 points), reproducibility (1), oral discussion (2), extensions (3), and individual contribution (2). Each extension can earn up to 1.5 extension points; the proposed studies do not guarantee full marks.
 
-**30 December is our internal deadline.** The equal-effort estimate and the specific experimental choices below are team planning decisions, not additional professor requirements.
+**15 December is our target internal deadline, with 18 December reserved for recovery.** The equal-effort estimate and the specific experimental choices below are team planning decisions, not additional professor requirements.
 
 ## 3. Goal and research questions
 
@@ -99,69 +114,157 @@ This protocol is fully specified now; no member needs to wait for a split manife
 
 The mandatory study is a **low-data adaptation**, not an exact numerical reproduction of the paper's full-data experiments. Larger datasets, new augmentation and additional architectures are optional after the independent packages are complete.
 
-## 5. Five independent work packages
+## 5. Five independent work packages — exact student instructions
 
-Use separate working branches and keep new scripts/configurations/results under an owned directory such as `work_packages/<student_id>/`. Each owner provides a runnable entry point. Method-specific upstream repairs can be carried locally in that package, with attribution, so no one must wait for another member to edit a shared file.
+Each student completes **five parts**: prepare inputs, implement the owned method, run E1, run E2, and deliver evidence/documentation. Follow the common command and output contracts in Section 6. Work on a personal branch, for example `work/s341418`, and keep new files inside the assigned directory. Do not edit another member's package or make shared source repairs a prerequisite.
 
-### 1 — s341418: MLE study
+Read the upstream implementation to understand it. A small local implementation around the standard Hugging Face model is acceptable when it is clearer than repairing the custom trainer; it must implement the specified objective and document differences from the paper/released code. Preserve attribution for reused code. Do not implement all four methods in your package.
 
-**Inputs:** the fixed repository data, this protocol and the two public student checkpoints.
+### 5.1 — s341418: MLE study
 
-- Implement the local split loader and human-reference-only training view.
-- Repair or adapt the MLE entry point and supply its dependency file, seed handling, checkpoint saving/reloading and prediction command.
-- **E1 ownership:** train and compare small/base MLE models; analyze quality, resource use and the effect of source-length/truncation groups.
-- **E2 ownership:** measure positive/negative likelihood preference for the MLE checkpoints; analyze errors by edit distance and summary-length difference.
-- Score your own generated summaries and stress pairs. Prepare your own figures, result table and report fragment.
+**Owned directory:** `work_packages/s341418/` · **method ID:** `mle` · **due:** 12 Dec.
 
-**Done when:** another person can run the package from the stated inputs and reproduce a sample prediction, its scores and the MLE result table. No SeqDistill or contrastive-model result is required to finish this study.
+**Read first:** paper Sections 3.2 and 4 and Appendix A.4; `finetuning/run_summarization.py`, `finetuning/trainer.py`, and `INITIAL_REVIEW.md`.
 
-### 2 — s351677: SeqDistill study
+1. **Prepare:** implement the Section 4 loader, split manifest and a training view containing only `dialogue → reference_summary`. Teacher positives/negatives must never become MLE training targets; reserve the held-out pairs for E2.
+2. **Implement:** create a standalone T5 training/generation runner with cross-entropy over valid human-target tokens. The existing runner has a `src.finetuning.trainer` import with no `src/` directory, input-extension assumptions and test-generation coupling. Repair these locally or use standard `Seq2SeqTrainer` with a local adapter. Training and checkpoint selection must work without reading test targets. Save and reload a usable summarization checkpoint.
+3. **E1:** train small and base from their public checkpoints with the common settings. Generate and score all 819 test dialogues. Implement `analysis.py` to group test items by the **untruncated token length of the prefixed source**: `<=256`, `257–512`, and `>512`. Export counts, mean AlignScore and ROUGE-L per group and size to `analysis/source_length.csv`; explain the 512-token input truncation and keep empty groups explicit.
+4. **E2:** score all 60 held-out pairs with each frozen MLE checkpoint. Report the shared edit-distance bins and additional groups by `negative_words - positive_words`: negative shorter, equal length, negative longer. Export `analysis/mle_difficulty.csv`. Inspect three lowest-gap pairs per size, tie-breaking by dialogue ID/pair index, and explain actual factual errors or uncertain labels from their source dialogue.
+5. **Deliver:** all common artifacts, an E1 size/resource table, an E2 preference table, the two analysis CSVs, one compact figure, `report.tex`, `contribution.md` and `status.md`. Explain why token prediction trained only on human references may still favor a fluent factual error; do not assume the experiment will show improvement.
 
-**Inputs:** the same fixed data/protocol and public checkpoints; no MLE checkpoint or converter is required.
+**Completion evidence:** two genuine MLE checkpoints; 819 predictions and 60 stress rows per size; no teacher-target training; runnable setup/prepare/train/predict/score/stress/analyze commands; documented length analyses.
 
-- Implement the local training view using human references and teacher-positive summaries; keep all variants within their dialogue's split.
-- Supply a standalone SeqDistill runner, environment, seed handling and prediction command.
-- **E1 ownership:** compare small/base SeqDistill models; analyze quality, resource use and generated-summary length/overlap with references.
-- **E2 ownership:** measure likelihood preference for the SeqDistill checkpoints; analyze failure cases where a fluent corrupted summary receives higher probability.
-- Produce your own scores, figures and report fragment. Comparison against another member's model is reserved for final assembly.
+**Copy this prompt to AI together with the whole file:**
 
-**Done when:** the SeqDistill training, inference, evaluation and write-up are complete using only the fixed inputs.
+```text
+I am s341418 in team RAWR. Read the entire attached PROJECT_PLAN.md and
+implement only work_packages/s341418/ for the MLE assignment in Section 5.1.
+Follow the common data, experiment, command, output and deadline contracts.
+Complete all five assigned parts, including both model sizes, both extensions,
+source-length and factual-error difficulty analyses, and my report fragment.
+Inspect the repository first, implement and validate my package, then run the
+required experiments on available compute. Record genuine commands/results.
+If compute or a dependency is unavailable, finish independent code/docs, explain
+the exact blocker and remaining command, and mark the experiment incomplete.
+Do not wait for or implement another member's package. Explain my objective,
+changes, findings and limitations so I can defend the work at the oral exam.
+```
 
-### 3 — s364094: MarginContrast study
+### 5.2 — s351677: SeqDistill study
 
-**Inputs:** the fixed nested contrastive records and public checkpoints; no baseline predictions or new negatives are required.
+**Owned directory:** `work_packages/s351677/` · **method ID:** `seqdistill` · **due:** 12 Dec.
 
-- Implement your local loader/collator and repair trainer imports, the missing utility import and custom forward/generation behavior.
-- Audit padding-aware length normalization and target/contrast-set separation against the paper. Document methodological corrections.
-- **E1 ownership:** compare small/base MarginContrast quality and resource use.
-- **E2 ownership:** evaluate held-out likelihood preference and margin distributions; analyze which corrupted summaries still score above their positives.
-- Run and score your own models; deliver your method-specific analysis and report fragment.
+**Read first:** paper Section 3.2.1 and Appendix A.4; `finetuning/run_summarization.py`, `finetuning/trainer.py`, and the nested augmented data schema.
 
-**Done when:** training, reload, generation, both extension analyses and the documented loss implementation are complete within this package.
+1. **Prepare:** independently implement the common split. For each training dialogue build an indexed target pool of four items: the human reference followed by the three `pos` summaries. Negatives and error explanations are not generation targets. Keep all variants in the dialogue's split.
+2. **Implement:** create your own CE runner from the public pretrained checkpoint, with no dependency on s341418's MLE checkpoint/code. On each training-dialogue draw, sample one of the four targets uniformly with a seeded RNG. Keep the same number of dialogue draws/optimizer updates as the other methods; do not turn four targets into four times the training budget. Log target-source counts to `analysis/target_sampling.json`. Resolve the baseline runner issues described in 5.1 locally.
+3. **E1:** train and evaluate small/base using the common settings. Export `analysis/output_length.csv` with mean prediction/reference word lengths, mean per-example length ratio and ROUGE-1/2/L by size. Produce a length-distribution figure and discuss overlap and factuality together; low ROUGE alone is not proof of poor factuality.
+4. **E2:** score all 60 pairs for both sizes and produce `analysis/seqdistill_difficulty.csv` using the common bins and summary-length differences. Inspect the three lowest-gap pairs per size and explain whether lexical fluency, length or teacher-label uncertainty could explain the preference; these are interpretations of examples, not causal proof. Include actual texts/IDs in `analysis/examples.md`.
+5. **Deliver:** the common artifacts plus target-sampling counts, output-length analysis, E2 analysis/examples, one compact figure and your method/results/contribution text.
 
-### 4 — s360905: PairContrast study
+**Completion evidence:** two checkpoints trained from public weights with the four-target sampling rule; 819 predictions and 60 stress rows per size; measured sample counts, independently runnable code and both owned analyses.
 
-**Inputs:** the fixed contrastive records and public checkpoints; no MarginContrast component or checkpoint is required.
+**Copy this prompt to AI together with the whole file:**
 
-- Implement your local loader/collator and repair the trainer import, pair masks, random seeding and custom T5 forward/generation behavior.
-- Seed model/data construction before random sampling. Audit positive-set membership against the paper and record corrections.
-- **E1 ownership:** compare small/base PairContrast quality and resource use.
-- **E2 ownership:** evaluate likelihood preference for PairContrast checkpoints; relate failure cases to representation-level training without assuming that good representation separation guarantees correct generation.
-- Produce your own scoring outputs, figures and report fragment.
+```text
+I am s351677 in team RAWR. Read the entire attached PROJECT_PLAN.md and
+implement only work_packages/s351677/ for SeqDistill in Section 5.2.
+Follow every common contract. Implement seeded uniform sampling of the human
+reference plus three teacher-positive targets, without increasing the agreed
+optimizer budget. Start from public checkpoints, not a teammate's MLE model.
+Complete all five parts, both sizes and extensions, output-length and factual
+error analyses, real result exports, reproduction instructions and report text.
+Validate the implementation and run on available compute. If something cannot
+run, record the precise blocker/remaining commands and mark missing results.
+Do not depend on other packages. Explain the method and evidence for my oral.
+```
 
-**Done when:** the complete PairContrast package and both extension analyses run independently from the fixed inputs.
+### 5.3 — s364094: MarginContrast study
 
-### 5 — s359602: Frozen-model benchmark and metric analysis
+**Owned directory:** `work_packages/s364094/` · **method ID:** `margincontrast` · **due:** 12 Dec.
 
-**Inputs:** the fixed source data and public small/base checkpoints; no teammate's trained model or predictions are required.
+**Read first:** paper Section 3.2.2, Equations 2–3 and Appendix A.4; all files in `margin_contrast/`.
 
-- Implement an independent inference/scoring package for the two frozen checkpoints using the same input prefix and decoding settings.
-- **E1 ownership:** benchmark frozen-model quality, latency, throughput, memory and checkpoint size. These results provide a reference condition before project fine-tuning.
-- **E2 ownership:** compute frozen-model likelihood preference; compare it with AlignScore discrimination on the same positive/negative pairs. Implement confidence intervals and audit a fixed sample of the provided contrast labels against the dialogue.
-- Own the metric-disagreement analysis and its report fragment. Label the manual audit as a single-reviewer analysis unless additional independent ratings are actually obtained.
-- Make any general aggregation tool accept the agreed result schema. Demonstrate it using your own real outputs; importing the other four packages is a later integration convenience.
+1. **Prepare:** implement the common split and a dialogue-grouped collator. For each draw, sample the CE target `R` uniformly from the human reference plus three positives. The remaining three indexed targets form `P`; the three `neg` summaries form `N`. Exclude the selected target by index, preserving other candidates even if strings repeat. Do not put negatives into CE targets.
+2. **Implement:** use `L = L_CE + alpha * mean_dialogue(max(0, margin + max(S(N)) - min(S(P))))`. `S` is the valid-token-normalized conditional log-likelihood from Section 6; `L_CE` follows the common CE convention. Defaults: **alpha=1.0, margin=15.0**, an explicitly fixed choice from the paper's search values, without a new grid search. Log CE, contrast loss and active-hinge fraction separately. Fix local import/class mismatches (`MarginContrastTrainer` versus the defined `SeqUnlikelihoodTrainer`), the unused missing `utils` import, padding normalization and CE/positive-set separation. A standard T5 model plus custom loss avoids inheriting broken generation paths. If retaining custom model code, preserve standard T5 attention masks and generation behavior. Record all decisions in `method_notes.md`.
+3. **E1:** train small/base, reload the selected checkpoints, generate all 819 predictions and score them. Measure resources for the actual multi-candidate objective; batch size counts dialogues, not the seven candidate targets.
+4. **E2:** export the common 60 pair scores per size. Also create `analysis/margins.csv`, one row per stress dialogue and model: minimum of its three teacher-positive scores, maximum of its three negative scores, their difference, and whether that difference reaches the configured training margin. Plot pair-gap distributions by size. Inspect three lowest-gap pairs per size. The E2 group uses the three supplied teacher positives; no random CE target is selected at evaluation.
+5. **Deliver:** common artifacts, documented loss/padding corrections, loss curves, `analysis/margins.csv`, a gap figure, source-grounded examples and your report/contribution text. Explain both the sign preference and the larger training-margin threshold; they measure different conditions.
 
-**Done when:** both frozen-model studies, the metric comparison, uncertainty analysis and report fragment are complete without teammate outputs.
+**Completion evidence:** the loss matches the written formula, uses valid-token normalization and excludes the CE target from `P`; two reloadable models; 819 predictions, 60 pair rows and 20 margin rows per size; no test-set checkpoint selection.
+
+**Copy this prompt to AI together with the whole file:**
+
+```text
+I am s364094 in team RAWR. Read the entire attached PROJECT_PLAN.md and
+implement only work_packages/s364094/ for MarginContrast in Section 5.3.
+Inspect the released code and paper equations/Appendix A.4 before implementing.
+Follow the stated CE-target separation, valid-token likelihood normalization,
+loss constants and common experiment/output contracts. Document corrections.
+Complete all five parts, both model sizes and extensions, margin-distribution
+analysis, actual outputs, reproduction commands and my report fragment.
+Validate training, reload and generation on available compute. Record blockers
+and unfinished runs honestly. Do not require another member's code or results.
+Explain the loss and empirical conclusions so I can defend my contribution.
+```
+
+### 5.4 — s360905: PairContrast study
+
+**Owned directory:** `work_packages/s360905/` · **method ID:** `paircontrast` · **due:** 12 Dec.
+
+**Read first:** paper Section 3.2.2, Equation 4 and Appendix A.4; all files in `pair_contrast/`.
+
+1. **Prepare:** implement your own common split and grouped collator. Sample CE target `R` from the four indexed positive candidates, use the other three as `P`, and use the three teacher negatives as `N`. Seed Python, NumPy and PyTorch **before** constructing models/datasets or sampling targets. The released dataset sampling must not occur before seeding.
+2. **Implement:** add a projection head and a contrastive loss to a standard T5 backbone, or repair the local copied implementation. For each candidate, mask padding, average the last decoder hidden states at valid target positions, then apply a two-layer `d_model → d_model → d_model` MLP with tanh. Apply the MLP **after pooling**, as described in the paper. Use cosine similarity, **temperature=1.0** and **alpha=1.0**. For each ordered positive pair `(i,j)`, `i != j`, compute `-log(exp(cos(h_i,h_j)/temperature) / sum_{k in P union N, k != i} exp(cos(h_i,h_k)/temperature))`; average over the six ordered positive pairs, then over dialogues. Add common CE on `R`. Only candidates of the same dialogue share a denominator; exclude self-pairs and the CE-only candidate. Use stable log-sum-exp. Document this explicit averaging convention against Equation 4's notation and the released implementation. Fix the trainer import (its class is in the trainer module), masks and any custom T5 forward/generation issues. Save the projection weights/configuration along with the backbone.
+3. **E1:** train small/base and evaluate the same 819 test dialogues. Include projection parameters in training-size accounting, and report backbone-only generation size separately. Confirm reload restores the projection for E2 representation analysis and the backbone for ordinary generation.
+4. **E2:** compute the shared likelihood preference on all 60 pairs per size, using LM logits rather than the projection head. Additionally, on each of the 20 stress dialogues, obtain projected representations of the three teacher positives and three negatives. Export `analysis/representation.csv` with mean positive–positive cosine (three unordered pairs), mean positive–negative cosine (nine pairs), their difference and the mean of the three likelihood gaps. Inspect three dialogues with the largest representation gap and identify whether likelihood preferences agree. Describe disagreements without treating representation separation as guaranteed factual generation.
+5. **Deliver:** common artifacts, `method_notes.md`, loss curves, representation analysis/figure, examples and your report/contribution text. State the difference between training in representation space and evaluating generated text/likelihood.
+
+**Completion evidence:** proper masks and per-dialogue contrast sets, gradients through backbone/projection, no self-pair or CE-target contamination, two fully reloadable models, 819 predictions/60 stress rows/20 representation rows per size, and both extension analyses.
+
+**Copy this prompt to AI together with the whole file:**
+
+```text
+I am s360905 in team RAWR. Read the entire attached PROJECT_PLAN.md and
+implement only work_packages/s360905/ for PairContrast in Section 5.4.
+Read the paper and upstream code. Implement the specified pooled decoder
+representations, projection, per-dialogue contrast masks, target separation,
+seed handling and loss convention, documenting differences from upstream.
+Complete all five parts, small/base training, E1 generation/resource evaluation,
+E2 likelihood and representation analyses, real outputs and my report text.
+Validate gradients, checkpoint reload and generation; run on available compute.
+If blocked, provide exact remaining commands and an honest incomplete status.
+Do not depend on another package. Explain the objective/results for my oral.
+```
+
+### 5.5 — s359602: Frozen-model benchmark and metric analysis
+
+**Owned directory:** `work_packages/s359602/` · **method ID:** `frozen` · **due:** 12 Dec.
+
+**Read first:** paper Sections 4–5 and Appendix A.3; `evaluation/align_score.py`, `evaluation/unieval.py`, and the official evaluator instructions linked in Section 6.
+
+1. **Prepare:** independently implement the common data loader/manifest and public small/base checkpoint loading. The included test file is JSON Lines with `text` as the source column. Evaluation joins must use record IDs; a matching row count alone is insufficient.
+2. **Implement:** create a frozen inference and likelihood-scoring runner, evaluator adapters, a resource benchmark and local result aggregation. No optimizer step or fine-tuning is allowed in this reference condition. Resolve UniEval's external `utils`/`metric` imports through a documented checkout/environment; do not invent replacement scores. Make `aggregate.py` accept any list of completed run directories with the common schema and reject incompatible settings or duplicate run IDs. Demonstrate it with your own two runs; it must not require the other four packages.
+3. **E1:** generate/score all 819 test items for each frozen size. Export `analysis/frozen_efficiency.csv` with the required resource/quality measurements, plus paired 95% bootstrap intervals for base-minus-small AlignScore and ROUGE-L over the same test IDs. Use 2,000 resamples, seed 2026; these intervals measure evaluation-sample uncertainty, not training-seed variability.
+4. **E2:** produce the common 60 likelihood pair scores per model. Independently score the 120 supplied positive/negative summaries against their dialogues with AlignScore and save `analysis/alignscore_pairs.jsonl` (60 rows: dialogue ID, pair index, positive score, negative score, gap, preference). Compare each frozen model's preference with AlignScore in a 3-by-3 table of positive/tie/negative decisions, including paired dialogue-bootstrap intervals for their agreement-rate difference. Save `analysis/metric_disagreement.csv`. **Manual label audit:** use all three pairs from the first ten stress dialogues in stable-ID order (30 pairs). Prepare an audit sheet; the student reads the dialogue and marks each summary `supported`, `unsupported` or `uncertain`, with a short source-based reason. Save `analysis/label_audit.csv`. AI may prepare the sheet but must not fabricate human annotations. Identify this as a single-reviewer audit; report counts and examples without changing the common evaluation labels.
+5. **Deliver:** common artifacts, aggregation instructions, frozen-efficiency analysis, metric comparison, uncertainty results, completed human audit and report/contribution text. Explain metric limitations and what the frozen baseline contributes to both extensions.
+
+**Completion evidence:** two genuinely frozen model evaluations; 819 predictions/60 stress rows per size; AlignScore results for all 60 pairs; 30 audited pairs; reproducible bootstrap/aggregation commands and a completed independent report fragment. A package that only combines teammates' outputs does not satisfy this assignment.
+
+**Copy this prompt to AI together with the whole file:**
+
+```text
+I am s359602 in team RAWR. Read the entire attached PROJECT_PLAN.md and
+implement only work_packages/s359602/ for Section 5.5. This is a standalone
+frozen small/base benchmark, not a service waiting for other students' results.
+Complete all five parts: inputs, inference/metric/aggregation implementation,
+E1 quality/resources with paired uncertainty, E2 likelihood-versus-AlignScore
+comparison, and evidence/reproduction/report files. Follow the common contracts.
+Create the fixed 30-pair audit sheet for me to annotate and analyze my actual
+annotations; never describe AI-generated labels as my human review.
+Validate and run available experiments. Record unavailable resources and exact
+remaining commands. Explain the method and limitations for my oral discussion.
+```
 
 ### Contribution matrix
 
@@ -175,94 +278,211 @@ Use separate working branches and keep new scripts/configurations/results under 
 
 Common evaluation rules are shared infrastructure. Main ownership is claimed for the distinct method-specific implementation, experiment and analysis, not for duplicating a common metric formula.
 
-## 6. Experimental contract
+## 6. Common contract for every student's AI
 
-### Common training and generation settings
+These are implementation requirements for the future packages, not claims that training, tests or experiments have already run. The AI should implement the required interfaces in its owner's directory and explain any necessary environment adjustment.
 
-- The released code targets `transformers==4.30.2`. Each owner pins a compatible environment for their package and records any version change; no central environment delivery is required.
-- Use the exact same split protocol, source prefix `summarize: `, source limit 512 tokens and target limit 128 tokens.
-- Initial training configuration: learning rate `3e-5`, effective batch size 8, up to 300 optimizer updates, development evaluation every 50 updates, seed 42. Record per-device batch size and gradient accumulation. These are bounded low-data project settings, not the paper's 15,000-update schedule.
-- MLE samples only human targets. SeqDistill samples uniformly from the human target and three teacher positives for each selected dialogue. Contrastive owners use the paper's generation/contrast-set convention and record any corrections to the released code.
-- Use development AlignScore for checkpoint choice. Any loss-weight/margin tuning uses only development data and a declared search budget. Keep the final test and E2 stress sets untouched during these choices.
-- Disable recurring test-set generation in the released trainers. Training-time evaluation uses development data; final test generation runs after the checkpoint is frozen.
-- Use four-beam deterministic generation and a consistent 128-token output limit; record the exact generation configuration and metric scale.
-- Complete one run for each size first. Additional seeds 43 and 44 are optional when each owner's measured compute budget permits. Report the actual seed count; do not imply that one-seed results establish training stability.
-- s359602 uses the same generation settings but does not fine-tune the frozen models.
+### 6.1 Inputs, environments and training settings
 
-There are **eight mandatory fine-tuning configurations** across the first four members and **two frozen inference configurations** for s359602. E2 uses each owner's existing checkpoints and adds scoring work, not extra training configurations. Three seeds for all trained configurations would require 24 fits and is a resource-dependent target.
+**Data schema:** each augmented JSONL row contains `dialogue`, `reference_summary`, and `summaries`, a list of three objects containing `pos`, `neg`, and `factual_errors_of_neg`. Test JSONL rows contain `id`, `text`, and `summary`. Use the source and summaries as text, never error explanations as model input. Implement the hashes/split rules in Section 4 exactly; stop preparation on a hash/count mismatch and explain it instead of silently creating another split. Keep source files unchanged.
 
-### Scoring without another member's evaluator
-
-Each owner supplies their own working scoring command using the released evaluation tools or a local adapter:
-
-- AlignScore for generated-summary factual consistency.
-- UniEval for coherence, fluency and relevance.
-- ROUGE-1/2/L for reference overlap.
-- Summary length, training time, generation time, peak GPU memory and output tokens per second for interpretation.
-
-The included SAMSum test file must be loaded as JSON Lines with `text` as the dialogue column. Preserve record IDs and record evaluator checkpoint/library versions. A helper from s359602 may be reused when available, but is not a prerequisite.
-
-Use matched hardware, precision, inference batch size, warm-up and decoding settings for speed comparisons. When hardware or metric versions differ, keep the corresponding comparisons separate. Keep enough compute time for scoring and failures rather than allocating the entire budget to training.
-
-### E2 definition
-
-For each held-out positive/negative pair, compute each summary's teacher-forced conditional log-likelihood under your own model, normalized by the number of valid target tokens. Ignore padding consistently and record the token convention.
-
-- `gap = score(positive) - score(negative)`.
-- Report average gap and preference agreement: 1 for a positive gap, 0 for a negative gap, and 0.5 for a tie, using a fixed numerical tolerance of `1e-8`.
-- Measure difficulty using word-level Levenshtein distance divided by the larger word count. Use the same bins for everyone: at most 0.15, above 0.15 through 0.30, and above 0.30. Report counts and leave empty bins empty.
-- Also report positive/negative length differences. Greater lexical similarity is an operational difficulty measure, not proof of semantic difficulty.
-- For uncertainty, resample by **dialogue**, keeping its three pairs together. With only 20 stress dialogues, treat subgroup conclusions as exploratory.
-
-The provided positives/negatives are teacher-generated labels. Report **agreement with the intended contrast labels**, not verified factual accuracy. s359602's independent audit documents label reliability; it is not needed to compute the other members' predefined metrics. The audit does not silently change the common evaluation set.
-
-### Common output format
-
-Each owner exports the following inside their package:
-
-| Output | Required contents |
+| Setting | Required value |
 | --- | --- |
-| `README.md` | Environment setup and commands for data preparation, training where applicable, generation and scoring. |
-| `config.json` | Method, checkpoint/revision, seed, split protocol version, training/decoding settings and evaluator versions. |
-| `split_manifest.json` | Stable IDs, assigned splits, source-file hashes and excluded overlap. |
-| `predictions.jsonl` | One record per input: `id`, `method`, `model`, `seed`, `prediction`. |
-| `metrics.json` | Quality/resource results, metric scales, hardware, sample counts and actual seed counts. |
-| `stress_scores.jsonl` | Stable dialogue ID, pair index, positive/negative scores, gap, preference, edit-distance bin and lengths. |
-| `report.tex` | Approximately half a main-report page of polished method/results text, with a compact result table or figure reference. |
-| `contribution.md` | Owned implementation, experiments and analysis for E1 and E2, with code/result references. |
+| Experiment protocol | `rawr-fast-2026-12-06`; split protocol remains `rawr-2026-v2` |
+| Models | `small` = `google/flan-t5-small`; `base` = `google/flan-t5-base` |
+| Initial weights | Public checkpoint independently for each method/size; record resolved model and tokenizer revisions |
+| Random seed | **42** for the mandatory runs; seed Python, NumPy, CPU/CUDA PyTorch before initialization and data sampling |
+| Model input | Literal prefix `summarize: ` followed by normalized dialogue; source limit **512 tokens**, including special tokens |
+| Training targets | Limit **128 tokens**, including EOS; padding labels set to `-100` |
+| CE convention | Mean negative log-likelihood over valid CE-target tokens, including EOS and excluding padding/decoder-start; no label smoothing |
+| Optimizer | AdamW, learning rate `3e-5`, betas `(0.9, 0.999)`, epsilon `1e-8`, weight decay `0.01`; exclude bias and normalization weights from weight decay |
+| Budget | **300 optimizer updates**, effective batch **8 dialogues**, linear learning-rate decay, zero warmup, gradient clipping norm `1.0` |
+| Starting microbatch | 1 dialogue, gradient accumulation 8 on one device; record actual settings and preserve effective dialogue batch size |
+| Precision | FP32 default; any necessary change recorded explicitly and kept consistent within a size comparison |
+| CE target sampling | MLE: human only. Other trained methods: uniform choice from human + three positives on each dialogue draw, using a seeded target RNG separate from source sampling |
+| Contrast set | For Margin/Pair: three remaining positive candidates, excluding chosen CE target by index, plus three negatives |
+| Loss constants | Margin: alpha `1.0`, margin `15.0`. Pair: alpha `1.0`, temperature `1.0`; no mandatory hyperparameter search |
+| Development | Generate the **20 dev dialogues** at updates 50, 100, 150, 200, 250 and 300; score with the same AlignScore setting as final evaluation |
+| Checkpoint choice | Highest mean dev AlignScore; earliest update wins ties. Record all six dev scores and the selected update; retain/reload the selected checkpoint |
+| Final decoding | `do_sample=False`, `num_beams=4`, `max_new_tokens=128`, `length_penalty=1.0`, `early_stopping=True`; no additional minimum-length/repetition constraint |
+| Frozen condition | Same public checkpoints, input/decoding and evaluation, **zero optimizer steps**, no dev-based checkpoint selection |
 
-These are planned deliverables; no training or implementation is claimed complete by this plan.
+The released code targets `transformers==4.30.2`. Start with a compatible isolated environment, specify Python/PyTorch/CUDA versions and pin the complete working dependency set. If a library upgrade is needed, document it and its effect. Use separate evaluator environments if their dependencies conflict. Include installation commands and external source revisions in the package README; do not assume the root README is sufficient.
+
+Disable recurring test generation in the original custom trainers. Training and selection use **train/dev only**. Pilot E2 scoring uses dev pairs; final E2/test outputs are produced only after configuration and checkpoint selection are frozen. Do not select settings or an extra checkpoint because it looks better on test/stress.
+
+There are **eight mandatory fine-tuning runs** (four methods × two sizes) and **two frozen inference runs**. E2 reuses these checkpoints. Seeds 43/44, additional architectures/datasets, full-paper-scale training, new negative generation and paid G-Eval calls are **outside the required December delivery**. Complete the required analyses before considering any extra work. The small dataset, fixed constants and single seed must be disclosed as limits of the adaptation.
+
+### 6.2 Quality evaluation and resource accounting
+
+Every owner implements their own working evaluator adapters. They may optionally reuse an already working helper, but cannot wait for s359602 to build one.
+
+- **AlignScore:** use the official **AlignScore-base** weights, `model='roberta-base'`, `evaluation_mode='nli_sp'`; record the checkpoint hash, code revision and spaCy model/version. Follow the [official installation and checkpoint instructions](https://github.com/yuh-zha/AlignScore#installation), including the sentence-segmentation dependency. This is an automatic consistency score, not a measured percentage of true facts.
+- **UniEval:** use the official summarization evaluator (`unieval-sum`) for **coherence, fluency and relevance**. Its `utils` and `metric` imports come from the [UniEval repository](https://github.com/maszhongming/UniEval#get-multi-dimenisonal-scores). Record the resolved model/code revision. Do not substitute the dialogue-response evaluator merely because the source documents are dialogues.
+- **ROUGE:** save per-example ROUGE-1, ROUGE-2 and ROUGE-L F1, with stemming disabled, and report their arithmetic means. Record the library version/tokenization settings. Use ROUGE-L, not ROUGE-Lsum under the same name.
+- **Inputs/scales:** supply the full original dialogue to quality evaluators, generated text as the candidate and the human test summary where a reference is required. Retain scores on the **0–1 scale**, including ROUGE; display percentage conversions only with explicit labels. Join predictions/references by ID and reject missing/duplicated IDs. Keep 819 per-example score rows per model.
+
+For E1 record: trainable/total parameters, model-weight bytes excluding optimizer/cache files, training wall time (including dev evaluation, with dev time also reported separately), final-generation wall time, mean seconds per generated example, generated tokens/second, and peak allocated GPU memory separately for training and generation. Count generated tokens excluding padding/decoder-start, including EOS. For frozen models, training fields are `null` with reason `not_applicable`.
+
+Use inference batch size **1** and four untimed dev examples as warm-up. Synchronize CUDA around timing; exclude loading, downloads and metric scoring from the timed generation interval. Measure the complete 819-item generation run and record hardware, precision and software. CPU GPU-memory fields are `null`, not zero. Each owner compares small/base on the same hardware/settings. Do not rank speed across different GPUs, precision or batch sizes. Eval-model memory is separate from summarizer memory; unload models between stages if needed.
+
+### 6.3 E2 likelihood and uncertainty — exact definitions
+
+Use the **20 held-out stress dialogues and all their 60 pairs**, preserving pair indices `0, 1, 2` from the source list. Use the same prefixed/512-token source as generation. Score the **full candidate summary**, without the training-time 128-token target cutoff, so a corruption at the end is not silently discarded. Record full target token counts; reduce scoring batch size if needed.
+
+For a summary `y`, teacher-force the correct decoder inputs and compute:
+
+```text
+S(y | dialogue) = sum(log p(y_t | dialogue, y_<t)) / valid_target_token_count
+log probabilities: natural logarithm; include EOS; exclude padding/decoder-start
+padding mask: labels != -100; use float32 log-softmax for scoring
+
+gap = S(positive) - S(negative)
+preference = 1.0 if gap > 1e-8
+             0.0 if gap < -1e-8
+             0.5 otherwise
+```
+
+Run the model in evaluation mode with gradients disabled. Do not use beam-search sequence scores, unconditional likelihood, an evaluator score, or PairContrast cosine similarity as a substitute for this conditional LM score.
+
+Tokenize words for length/difficulty with Python `text.split()` (case and punctuation preserved). Define `edit_ratio = word_Levenshtein(pos, neg) / max(len(pos_words), len(neg_words), 1)`. Bins are `low` for `<=0.15`, `medium` for `>0.15 and <=0.30`, and `high` for `>0.30`. Report each bin's count, mean gap and mean preference. A lower edit ratio means greater lexical similarity; it is only a proxy for semantic difficulty. Preserve empty groups as count zero with undefined means, not fabricated observations.
+
+Every package reports overall mean gap/preference and **95% percentile bootstrap intervals**, using 2,000 resamples and seed 2026. Sample the 20 dialogue IDs with replacement and carry all three pairs together on each draw. For base-minus-small differences, use the same resampled dialogue IDs for both models. Do not treat 60 pairs as 60 independent dialogues. With only 20 source dialogues, subgroup results are exploratory; bootstrap intervals do not establish training-seed robustness.
+
+These are **agreement rates with the teacher's intended contrast labels**, not verified factual accuracy. s359602's audit is an independent analysis of their reliability and does not change anyone else's labels or constitute a prerequisite.
+
+### 6.4 Directory layout and command interface to implement
+
+Use the exact owned directory. Each package should have this structure; supporting Python modules can be added inside it:
+
+```text
+work_packages/<student_id>/
+  README.md                 # exact setup, run and reproduction instructions
+  requirements.txt          # pinned working training/inference environment
+  requirements-alignscore.txt
+  requirements-unieval.txt  # or equivalent pinned files + external checkout setup
+  run.py                    # command interface below
+  data.py                   # input validation, split and method-specific views
+  method.py                 # owned method/model/loss or frozen inference
+  evaluation.py             # metric adapters and E2 scoring
+  analysis.py               # method-specific tables/figures and bootstrap
+  config.json               # complete default settings, paths and resolved assets
+  split_manifest.json       # generated from the unchanged common input files
+  method_notes.md           # equations, borrowed code and documented deviations
+  report.tex                # ~200–250 words, no standalone document wrapper
+  contribution.md           # main ownership in E1 and E2, implementation/results
+  status.md                 # completed commands, run status, blockers and next action
+  analysis/                 # owned analyses, CSVs, figures, examples
+  runs/flan-t5-small/seed-42/
+  runs/flan-t5-base/seed-42/
+```
+
+Each run directory stores its resolved `config.json`, logs, checkpoint locator, `predictions.jsonl`, `per_example_scores.jsonl`, `metrics.json`, `stress_scores.jsonl`, and `stress_summary.json`. Store model weights outside Git or in an ignored local checkpoint subdirectory; provide a durable location/hash or an exact retraining command. A lone local absolute path is insufficient for another person to reproduce the experiment. Keep temporary environments, caches and large weights out of the committed package; local ignore rules belong inside the owned directory.
+
+**Required CLI behavior:** `prepare` reads the root data and exports the manifest; `pilot` exercises the full local pipeline using train/dev only; `train` saves/selects a checkpoint; `predict` generates final test outputs from that checkpoint; `score` runs one named evaluator; `stress` writes E2 rows; `analyze` builds both-size summaries/figures; `check` checks the relevant acceptance criteria. All commands support `--help`, report failures clearly and resolve paths relative to the repository/package, not the original author's home directory. Repeated commands must not silently overwrite a different configuration's results. Keep pilot artifacts in a separate `pilot/` location.
+
+**Command contract — the AI must make these commands work.** Run from the repository root, replacing only the student ID and using the environments documented in that package:
+
+```bash
+# Example ID; each student replaces this with their own ID.
+RAWR_STUDENT=s341418
+RAWR_PACKAGE="work_packages/$RAWR_STUDENT"
+
+python "$RAWR_PACKAGE/run.py" prepare --data-root data
+python "$RAWR_PACKAGE/run.py" check --stage data
+python "$RAWR_PACKAGE/run.py" pilot --model small --seed 42
+python "$RAWR_PACKAGE/run.py" pilot --model base --seed 42
+
+# Execute the following block for small, then repeat with RAWR_MODEL=base.
+RAWR_MODEL=small
+python "$RAWR_PACKAGE/run.py" train --model "$RAWR_MODEL" --seed 42
+python "$RAWR_PACKAGE/run.py" predict --model "$RAWR_MODEL" --seed 42 --split test
+python "$RAWR_PACKAGE/run.py" score --model "$RAWR_MODEL" --seed 42 --metric alignscore
+python "$RAWR_PACKAGE/run.py" score --model "$RAWR_MODEL" --seed 42 --metric unieval
+python "$RAWR_PACKAGE/run.py" score --model "$RAWR_MODEL" --seed 42 --metric rouge
+python "$RAWR_PACKAGE/run.py" stress --model "$RAWR_MODEL" --seed 42
+
+# After both model sizes have completed:
+python "$RAWR_PACKAGE/run.py" analyze --seed 42
+python "$RAWR_PACKAGE/run.py" check --stage complete
+```
+
+For **s359602**, omit `train`: `predict` and `stress` load the frozen public checkpoint. Their package also implements `audit prepare`, `audit summarize`, `metric-compare`, and `aggregate.py --run-dirs <one-or-more-run-directories>`. Document the order: prepare audit sheet, student annotates it, summarize annotations; run `metric-compare` after the two model stress runs. `analyze` may generate provisional tables before the human audit is complete, but `check --stage complete` must report the missing audit.
+
+Additional command contract for s359602, after setting `RAWR_PACKAGE=work_packages/s359602`:
+
+```bash
+python "$RAWR_PACKAGE/run.py" audit prepare
+# The student completes analysis/label_audit.csv before the next command.
+python "$RAWR_PACKAGE/run.py" audit summarize
+python "$RAWR_PACKAGE/run.py" metric-compare --seed 42
+python "$RAWR_PACKAGE/run.py" analyze --seed 42
+python "$RAWR_PACKAGE/aggregate.py" --run-dirs "$RAWR_PACKAGE/runs/flan-t5-small/seed-42" "$RAWR_PACKAGE/runs/flan-t5-base/seed-42"
+python "$RAWR_PACKAGE/run.py" check --stage complete
+```
+
+The audit CSV must contain `dialogue_id`, `pair_index`, `positive_label`, `negative_label`, `positive_reason`, `negative_reason`, `reviewer`, and `review_date`; prepare text/source references for annotation alongside it. Allowed labels are `supported`, `unsupported`, `uncertain`. Empty annotations are not completed reviews.
+
+The README must include exact environment activation/interpreter commands for each `score` call. Multiple environments are acceptable; a command that silently runs with missing external modules is not complete. A chat-only AI that cannot access files/run commands should provide the implementation and exact execution instructions, explicitly distinguish unexecuted work, and ask for the relevant logs instead of inventing outputs.
+
+### 6.5 Export schema and completion checks
+
+Use UTF-8 JSON/JSONL, finite numbers and JSON `null` for unavailable measurements; never serialize NaN. Every final run has `schema_version="rawr-results-v1"`, `protocol="rawr-fast-2026-12-06"`, `student_id`, `method`, `model`, `seed=42`, and `run_id="<student_id>__<method>__flan-t5-<size>__seed42"` in its metadata. Allowed method IDs: `mle`, `seqdistill`, `margincontrast`, `paircontrast`, `frozen`. Put those identifiers in row exports too, or include `run_id` and resolve them through the adjacent run config.
+
+| File | Required fields / contents |
+| --- | --- |
+| `config.json` | Metadata above; source Git commit; full model/tokenizer revisions; data hashes; split version; all training/decoding/loss settings; selected checkpoint/update; hardware/software; evaluator revisions/hashes and units; actual seed count; documented deviations. |
+| `split_manifest.json` | `protocol`, source-file hashes, normalization rule, full stable IDs for train/dev/stress, test IDs, excluded augmented rows/test matches and counts. Expect 159/20/20 and 819. |
+| `predictions.jsonl` | Exactly 819 rows per size, ordered as the test file: `run_id`, `id`, `prediction`, `generated_tokens`, `source_tokens_before_truncation`, `source_truncated`. |
+| `per_example_scores.jsonl` | Exactly 819 joined rows: `run_id`, `id`, `alignscore`, `unieval_coherence`, `unieval_fluency`, `unieval_relevance`, `rouge1`, `rouge2`, `rougeL`, `prediction_words`, `reference_words`. Intermediate files can contain `null`; completed files cannot omit required quality scores. |
+| `metrics.json` | Metadata; `status` (`complete` or `incomplete`); `n_test`; `quality` means with exactly the seven score keys above; `resources` with measurements from 6.2; `metric_versions`; `units`; `limitations`. Missing resources use `null` plus an explicit reason, never invented timing. |
+| `stress_scores.jsonl` | Exactly 60 rows per size, sorted by stable dialogue ID then pair index: `run_id`, `dialogue_id`, `pair_index`, `positive_score`, `negative_score`, `gap`, `preference`, `edit_ratio`, `edit_bin`, `positive_words`, `negative_words`, `positive_tokens`, `negative_tokens`. |
+| `stress_summary.json` | `n_dialogues=20`, `n_pairs=60`, overall means, 95% CIs, bin counts/means, bootstrap seed/repetitions, the tie tolerance, and base-minus-small paired differences when both sizes are available. |
+| `analysis/` | Assigned CSVs, at least one E1 table and one E2 table, one compact figure per owner, example IDs/texts with explanations, and commands/configuration that recreate these outputs. |
+| `report.tex` | Owned method, E1/E2 setup/findings and limitations; about half a final main-report page with compact table/figure references. Final assembly selects figures rather than forcing every figure into the four-page main report. |
+| `contribution.md` | Separate E1/E2 entries stating personal ideas/design, owned code, executed experiments and analysis; link to files, commits and genuine runs; describe AI assistance honestly. |
+| `status.md` | Checklist of completed parts; actual commands/exit outcomes; compute estimate; missing resources; clear code-complete versus experiment-complete status. |
+
+**Validation requested from each student's implementation AI:** add and run focused checks for schema/hash/counts, split disjointness, target membership, padding-aware loss, deterministic seed handling, gradients where training applies, checkpoint reload and generation, and correct output row/ID counts. Use toy calculations only to validate objectives and label them as checks; never put toy results into experimental tables. Log validation commands/results. This plan-editing task itself does not run these future tests or any training.
+
+Package completion requires all mandatory runs/analyses and the assigned human audit where applicable. Producing scripts alone is **code completion**, not **experiment completion**. Negative findings are valid results; fabricated improvements or silently missing metrics are not.
 
 ## 7. Schedule — everyone starts together
 
-All dates are December 2026. **Every row applies independently to every member.** Nobody waits for another row to be completed by someone else.
+All dates are **December 2026**, with deadlines at **18:00 Europe/Rome**. Every individual milestone applies to all five members in parallel.
 
-| Dates | Each member's deliverable |
+| Date | What every member completes |
 | --- | --- |
-| **6–9 Dec** | Read the paper/brief, prepare an individual environment and compute route, implement the fixed split protocol, and document the owned study. Discuss the revised extension scope at consulting. |
-| **10–13 Dec** | Complete a small end-to-end pilot of the owned package, including generation and scoring. s359602 pilots frozen inference and metric analysis. |
-| **14–18 Dec** | Complete E1 small/base runs and collect quality/resource measurements. |
-| **19–22 Dec** | Complete E2 scoring, difficulty analysis and method-specific examples. Repeat seeds only within the available budget. |
-| **23–26 Dec** | Finish the independent package, report fragment, figures, contribution statement and reproduction instructions. **Individual completion: 26 Dec.** |
-| **27–29 Dec** | Combine completed exports and LaTeX fragments; check comparability, page limits and contribution ownership; rehearse the oral discussion. |
-| **30 Dec** | Freeze and deliver the complete internal package by **18:00 Europe/Rome**. |
+| **6–7 Dec** | Read the brief and paper; establish the owned directory and environment; implement data preparation and the split manifest; record the available compute route. |
+| **8 Dec** | Finish a short end-to-end pilot using training/development data: objective, checkpoint reload, generation, AlignScore, UniEval, ROUGE and likelihood scoring. Benchmark both model sizes on a few examples. Record measured runtime and the estimated cost of all remaining runs in `status.md`. |
+| **9–10 Dec** | Complete the two mandatory E1 configurations and their test predictions/scores. Freeze checkpoints using development results only. Raise the proposed E1/E2 scope with Lorenzo Vaiani at the consulting opportunity listed for 9 Dec. |
+| **11 Dec** | Finish E2 for both sizes, uncertainty estimates, owned analyses and example inspection. Review remaining effort; stop optional work. |
+| **12 Dec** | **Deliver the complete individual package:** code, environments, configurations, real results, plots/tables, report fragment, contribution statement and exact reproduction commands. |
+| **13 Dec** | Each member checks one completed package's documentation/artifacts using the review rotation below; each owner addresses feedback in their own directory. |
+| **14 Dec** | Combine tables and report fragments, check page limits and contribution ownership, and rehearse the oral discussion together. |
+| **15 Dec** | **Target finish:** complete internal code/report/result package by 18:00. |
+| **16–18 Dec, only if needed** | Resolve recorded blockers or incomplete required results; final recovery deadline **18 Dec, 18:00**. No expansion of scope. |
 
-### Equal workload
+**Feasibility gate on 8 December:** this is a compressed plan, conditional on working compute and evaluator access. Include training, six development evaluations, final generation, final scoring and E2 in the estimate; reserve time for failures. If the measured budget cannot meet 12 December, record the affected tasks immediately and use the recovery window. Microbatches of one dialogue with gradient accumulation, memory-saving model settings, evaluation in separate environments and resuming saved work are the first remedies. Do not silently drop a model size, metric, extension or student contribution. Any necessary scope change must be recorded here and discussed with the team/professor; an incomplete run remains incomplete.
 
-Target approximately **40 focused hours per person**, excluding unattended GPU time:
+### Equal workload budget
 
-| Work | Hours |
+| Work | Hours per member |
 | --- | ---: |
-| Reading, design and environment/data setup | 4 |
-| Owned implementation and end-to-end runner | 12 |
-| E1 experiments and analysis | 8 |
-| E2 experiments and analysis | 8 |
-| Report, reproduction instructions and final assembly | 8 |
-| **Total per member** | **40** |
+| Paper, design, environment and data preparation | 4 |
+| Owned implementation and end-to-end pilot | 12 |
+| E1 runs, scoring and owned analysis | 8 |
+| E2 runs, scoring and owned analysis | 8 |
+| Report, reproduction guide, review and final assembly | 8 |
+| **Total** | **40** |
 
-The first two members have simpler training objectives and therefore own additional length/difficulty analyses. s359602 has no training runs and instead owns the frozen benchmark, metric comparison, uncertainty tooling and label audit. These compensate for the additional repair work in the contrastive methods.
+This means approximately 4–5 focused hours per day over the available working period, plus unattended compute. The simpler MLE/SeqDistill objectives are balanced by additional analyses; s359602 replaces training implementation with benchmark, metric-comparison, audit and aggregation implementation. Contrastive owners spend more implementation time on objectives and checkpoint/generation compatibility. Rebalance optional detail on 8 and 11 December if actual effort differs; do not transfer one person's entire extension contribution to another.
 
-Review actual effort on 13 and 20 December. Rebalance optional analyses or discrete owned tasks if estimates are wrong, while retaining a distinct contribution to both extensions for each member. Equal hours are a planning target, not a claim that the methods have identical complexity.
+### Shared finishing work without a research dependency
+
+- **Review rotation on 13 Dec:** s341418 reviews s351677; s351677 reviews s364094; s364094 reviews s360905; s360905 reviews s359602; s359602 reviews s341418. Reviews happen after independent package delivery.
+- **Report assembly on 14 Dec:** everyone supplies a ready-to-include LaTeX fragment and a concise contribution paragraph. s341418 checks the problem statement/abstract; s351677 checks experimental settings and data; s364094 checks loss equations; s360905 checks results/conclusions; s359602 checks tables/captions and reproducibility references. Each supplies edits; no one is assigned all of the team's writing.
+- Use one shared session to assemble and compile the IEEE report, resolve page limits and prepare the final archive. Each member verifies their own results and rehearses a roughly 3-minute explanation, leaving time for questions within the 20-minute overall discussion.
 
 ## 8. Final assembly and completion criteria
 
@@ -288,11 +508,11 @@ If a package cannot be completed, document the missing evidence and address the 
 
 ## 9. Resources and sources
 
-Compute access remains an individual setup requirement. The local NVIDIA tool reported a driver/library mismatch during the 5 December review; that observation should be rechecked rather than treated as the current state of every member's machine. No package is assigned another member's environment as a prerequisite.
+Compute access remains an individual setup requirement. The local NVIDIA tool reported a driver/library mismatch during the 5 December review; each owner should check their own environment during the pilot. No package is assigned another member's environment as a prerequisite.
 
 - **Professor's brief:** `Projects2026-2027.pdf`, supplied in the DNLP workspace and through course materials; it governs the project requirements.
 - **Paper:** Rongxin Zhu, Jey Han Lau and Jianzhong Qi. [Factual Dialogue Summarization via Learning from Large Language Models](https://aclanthology.org/2025.coling-main.302/). COLING 2025, pp. 4474–4492, including the appendices.
-- **Team repository:** [kamyarfaz/symbolic_distill_contrastive_summ](https://github.com/kamyarfaz/symbolic_distill_contrastive_summ). This revision replaces the work allocation recorded in `b764c0c`.
+- **Team repository:** [kamyarfaz/symbolic_distill_contrastive_summ](https://github.com/kamyarfaz/symbolic_distill_contrastive_summ). This revision replaces the deadlines and task detail recorded in `893fe7e` and the earlier allocation in `b764c0c`.
 - **Upstream:** [731935354/symbolic_distill_contrastive_summ](https://github.com/731935354/symbolic_distill_contrastive_summ); inherited implementation reviewed from `d29d2bc`.
 - **Checkpoints:** Google's [FLAN-T5-small](https://huggingface.co/google/flan-t5-small) and [FLAN-T5-base](https://huggingface.co/google/flan-t5-base).
 - **Membership:** supplied official-assignment roster for Team 32, RAWR.
