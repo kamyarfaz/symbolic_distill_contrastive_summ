@@ -4,7 +4,7 @@ import csv
 import io
 from collections import defaultdict
 from common import (PACKAGE, run_dir, read_json, read_jsonl, write_json, atomic_text,
-                    exact_id_join, settings, QUALITY_KEYS)
+                    exact_id_join, settings, QUALITY_KEYS, provenance, now)
 import data
 
 
@@ -91,10 +91,14 @@ def analyze(seed=42):
         write_json(directory / 'stress_summary.json', summary)
         resources = metrics['resources']
         e1.append({'model_size': size, **metrics['quality'],
-                   **{key: resources.get(key) for key in ('training_wall_seconds', 'generation_wall_seconds',
-                      'generation_peak_gpu_bytes', 'model_weight_bytes', 'generated_tokens_per_second')}})
+                   **{key: resources.get(key) for key in ('total_parameters', 'trainable_parameters',
+                      'model_weight_bytes', 'training_wall_seconds', 'development_seconds',
+                      'training_peak_gpu_bytes', 'generation_wall_seconds', 'seconds_per_example',
+                      'generation_peak_gpu_bytes', 'generated_tokens_per_second')}})
         e2.append({'model_size': size, 'n_dialogues': 20, 'n_pairs': 60,
                    'mean_gap': summary['overall']['gap']['mean'],
+                   'gap_ci_low': summary['overall']['gap']['ci95'][0],
+                   'gap_ci_high': summary['overall']['gap']['ci95'][1],
                    'mean_preference': summary['overall']['preference']['mean'],
                    'preference_ci_low': summary['overall']['preference']['ci95'][0],
                    'preference_ci_high': summary['overall']['preference']['ci95'][1]})
@@ -126,6 +130,10 @@ def analyze(seed=42):
                             "### Source-based interpretation\n\nPENDING: explain the factual difference using this dialogue, "
                             "and separate observed evidence from a fluency/length hypothesis.\n")
     paired = bootstrap(all_stress['base'], other=all_stress['small'])
+    write_json(target / 'analysis_provenance.json', {'created': now(), 'code': provenance(),
+               'seed': seed, 'inputs': [str(run_dir(size, seed).relative_to(PACKAGE))
+                                      for size in ('small', 'base')]})
+    write_json(target / 'paired_size_difference.json', paired)
     for size in ('small', 'base'):
         path = run_dir(size, seed) / 'stress_summary.json'
         summary = read_json(path)
