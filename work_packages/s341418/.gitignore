@@ -5,5 +5,6 @@ __pycache__/
 .pytest_cache/
 *.pyc
 *.lockfile
+reference_artifacts/
 runs/**/checkpoints/
 pilot/**/checkpoints/

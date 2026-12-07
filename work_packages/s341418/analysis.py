@@ -14,7 +14,7 @@ def average(values):
 
 def csv_file(path, rows, fields):
     buffer = io.StringIO()
-    writer = csv.DictWriter(buffer, fieldnames=fields)
+    writer = csv.DictWriter(buffer, fieldnames=fields, lineterminator='\n')
     writer.writeheader()
     writer.writerows(rows)
     atomic_text(path, buffer.getvalue())
@@ -122,9 +122,10 @@ def analyze(seed=42):
                                         'mean_preference': average([r['preference'] for r in selected])})
         for row in sorted(stress_rows, key=lambda r: (r['gap'], r['dialogue_id'], r['pair_index']))[:3]:
             source = stress_inputs[row['dialogue_id'], row['pair_index']]
+            display_dialogue = '\n'.join(line.rstrip() for line in source['dialogue'].splitlines())
             examples.append(f"## {size}: {row['dialogue_id']} / pair {row['pair_index']}\n\n"
                             f"Gap: {row['gap']:.6f}; intended-label preference: {row['preference']}.\n\n"
-                            f"### Dialogue\n\n{source['dialogue']}\n\n"
+                            f"### Dialogue\n\n{display_dialogue}\n\n"
                             f"### Intended positive\n\n{source['positive']}\n\n"
                             f"### Intended negative\n\n{source['negative']}\n\n"
                             "### Source-based interpretation\n\nSee [the separate source review](examples_review.md) "
@@ -144,7 +145,9 @@ def analyze(seed=42):
                             ('source_length.csv', length_rows), ('mle_difficulty.csv', difficulty_rows)]:
         csv_file(target / filename, rows, list(rows[0]))
     # Keep student-reviewed interpretation in a separate file so regenerating tables never destroys it.
-    atomic_text(target / 'examples_to_review.md', '# Lowest-gap MLE pairs\n\n' + '\n'.join(examples))
+    atomic_text(target / 'examples_to_review.md', '# Lowest-gap MLE pairs\n\n'
+                'Line-end spaces are removed for display only; experiment inputs are unchanged.\n\n'
+                + '\n'.join(examples))
     make_figure(target, e1, e2)
     write_report(e1, e2)
     return {'e1': e1, 'e2': e2, 'base_minus_small': paired}

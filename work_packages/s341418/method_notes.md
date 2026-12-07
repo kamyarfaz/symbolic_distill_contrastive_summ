@@ -58,3 +58,12 @@ so decoder masks and generation behavior remain those of the library implementat
 
 AI assisted implementation and analysis preparation. The student must review changes,
 understand the results and accurately state their actual contribution at submission.
+
+## Evaluator input limits
+
+The quality adapters receive the complete normalized source dialogue. UniEval retains
+its official 1,024-token input limit, which includes the question/template and context;
+long inputs can therefore be truncated inside that evaluator. AlignScore uses its
+published `nli_sp` segmentation/chunking procedure. The summarizer's separate 512-token
+source limit is the basis of the E1 source-length analysis. Differences between those
+limits and automatic evaluator errors should be considered when interpreting long inputs.

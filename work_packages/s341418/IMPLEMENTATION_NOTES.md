@@ -17,7 +17,14 @@
 - The small pilot passed training, checkpoint reload, all three metrics and six dev pairs.
   Its first UniEval attempt found missing `prettytable`; version 3.12.0 was installed
   and added to the setup requirements. The successful retry is preserved in the log.
-- The base pilot and final experimental status must be read from `status.md` and command logs.
+- Both real GPU pilots passed end to end. `logs/small.pilot.log` and `logs/base.pilot.log`
+  preserve the commands and outcomes. The final experimental status is in `status.md`.
+- Final experiments started at 18:59 UTC on 6 December. Implementation commit: `9098491`,
+  pushed on the personal `work/s341418` branch. Model weights/environments are ignored.
+- Pilot generation took about 0.28 s/example (small) and 0.42 s/example (base) on two dev
+  examples; these are feasibility checks only. Complete 819-item intervals determine E1
+  timings. Both packages fit the local RTX 2080 Ti; no compute blocker is currently observed.
+- All 21 focused checks and `pip check` passed after installing the metric dependencies.
 
 ## Reproducibility limits
 
@@ -25,3 +32,37 @@ The package may be implementation-complete before experiments finish. Never trea
 unit fixtures or the two-update development pilot as final evidence. Resource measurements
 use PyTorch's allocated-memory counters and synchronized timing; these do not claim total
 board memory or power measurements from NVML. See `method_notes.md` for dependency adaptations.
+
+## Final measured delivery — 7 December 2026
+
+- The sequential final pipeline completed at **19:37 UTC on 6 December**, about
+  **37.9 minutes** after starting. No final-run restart or training failure occurred.
+- Both sizes completed 300 updates, all six development evaluations, 819 generated
+  test summaries, all seven quality scores and 60 held-out contrast scores.
+- Selected checkpoints: small update 150; base update 50. Selection used development
+  AlignScore only. Both final runs used the same RTX 2080 Ti, float32 and seed 42.
+- Source-length tables, edit/length difficulty tables, paired bootstrap summaries,
+  the compact figure, six source-based example interpretations, report fragment and
+  contribution statement are present. See `RESULTS.md` for measured findings.
+- Final focused validation: **21 passed** (`logs/validation-final.txt`); dependency
+  check: **no broken requirements**. The full acceptance command returned `complete`
+  for two models, 819 predictions per model and 60 stress pairs per model
+  (`logs/completion-check.txt`). These checks were actually executed.
+- The logs contain a tokenizer warning during the intentional *untruncated length
+  measurement*. Model inputs are independently tokenized with truncation at 512;
+  the warning does not mean overlength tensors were passed to the summarizer.
+- The initial missing UniEval dependency was resolved before final experiments. CUDA
+  completed both experiments despite the recorded NVML mismatch. No missing compute
+  resource currently blocks this package; no driver changes were made by the agent.
+- No additional training is required for the assigned baseline. A repeat on this
+  machine took about 38 minutes for the full execution pipeline, excluding setup,
+  download time and qualitative writing; this is a measured reference, not a guarantee.
+- The **12 December individual deadline is met for the implemented experimental
+  package**. Student sign-off/oral preparation, the 13 December peer review and
+  14 December shared-report edits remain. The **15 December team target remains
+  feasible for this contribution**, but the other four packages have not been
+  assessed here; retain 18 December as the team's agreed recovery date.
+- Professor requirements were rechecked against `Projects2026-2027.pdf`: report in
+  English/IEEE LaTeX with the 4+3+1 page limits, distinct main contribution to both
+  extensions, mandatory final contribution page and understanding of the full project.
+  This package does not claim supervisor approval, final group submission or a grade.

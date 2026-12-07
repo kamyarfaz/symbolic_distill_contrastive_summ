@@ -3,7 +3,9 @@
 This package implements the s341418 assignment in [PROJECT_PLAN.md](../../PROJECT_PLAN.md).
 It uses standard FLAN-T5 small/base backbones and human-reference cross-entropy, with
 independent data preparation, training, generation, evaluation and both extension analyses.
-Read [status.md](status.md) for what has actually run. A pilot is not a final experiment.
+Read [RESULTS.md](RESULTS.md) for the completed measured study and [status.md](status.md)
+for command status. Both final runs and package acceptance checks passed on 6–7 December
+2026. A pilot is not a final experiment. Student review and group assembly remain.
 
 ## Files and ownership
 
@@ -21,20 +23,43 @@ Only this directory is owned by s341418.
 
 ## Environment setup
 
+### Reproducing from a fresh GitHub checkout
+
+Published `runs/` and `pilot/` directories contain measured reference exports, while
+their large checkpoints are intentionally absent. Before rerunning the experiments
+in a **fresh clone**, move those exports into a reference directory so the commands
+can create new run directories. Existing run configurations are deliberately protected
+against silent overwrites.
+
+```bash
+git clone --branch work/s341418 https://github.com/kamyarfaz/symbolic_distill_contrastive_summ.git rawr-mle-reproduction
+cd rawr-mle-reproduction
+RAWR_PACKAGE=work_packages/s341418
+mkdir "$RAWR_PACKAGE/reference_artifacts"
+mv "$RAWR_PACKAGE/runs" "$RAWR_PACKAGE/reference_artifacts/runs"
+mv "$RAWR_PACKAGE/pilot" "$RAWR_PACKAGE/reference_artifacts/pilot"
+```
+
+Then follow environment setup, prepare, pilots and final runs below. Compare new
+exports with the saved references and review the new interpretations/report. Full
+acceptance checks require the locally retrained checkpoints; a clone containing only
+published metrics cannot pass the checkpoint-hash checks. To inspect the published
+results without reproducing them, simply read `RESULTS.md` and the tracked exports.
+
 Run commands from the repository root. Python **3.11** is used because the released
 Transformers 4.30.2/tokenizers 0.13.3 stack predates the system's Python 3.14.
 Use an isolated environment; do not install these packages into a system or teammate environment.
 
 ```bash
 RAWR_PACKAGE=work_packages/s341418
-conda create --prefix "$PWD/$RAWR_PACKAGE/.venv" python=3.11 pip -y
+conda create --prefix "$PWD/$RAWR_PACKAGE/.venv" python=3.11.18 pip -y
 RAWR_PYTHON="$PWD/$RAWR_PACKAGE/.venv/bin/python"
 
 # CUDA build used for the RTX 2080 Ti. For CPU-only execution use the official
 # CPU wheel index instead, and record the changed runtime in the experiment.
 "$RAWR_PYTHON" -m pip install torch==2.6.0 --index-url https://download.pytorch.org/whl/cu124
 "$RAWR_PYTHON" -m pip install -r "$RAWR_PACKAGE/requirements-alignscore.txt" -r "$RAWR_PACKAGE/requirements-unieval.txt"
-"$RAWR_PYTHON" -m spacy download en_core_web_sm
+"$RAWR_PYTHON" -m pip install https://github.com/explosion/spacy-models/releases/download/en_core_web_sm-3.7.1/en_core_web_sm-3.7.1-py3-none-any.whl
 "$RAWR_PYTHON" -c "import nltk; nltk.download('punkt'); nltk.download('punkt_tab')"
 "$RAWR_PYTHON" "$RAWR_PACKAGE/setup_assets.py"
 "$RAWR_PYTHON" "$RAWR_PACKAGE/run.py" doctor

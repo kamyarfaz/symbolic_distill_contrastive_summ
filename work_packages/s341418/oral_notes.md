@@ -29,3 +29,44 @@ Prepare approximately three minutes on your own work, then understand how the fo
 methods/reference conditions contribute to the two common extensions. All five members
 share the professor's overall 20-minute discussion. Review the real tables before giving
 numeric answers; this guide deliberately contains no invented scores.
+
+## Code walkthrough
+
+- `data.py:mle_view` removes teacher material before optimization. The source-file
+  overlap check uses dialogue text; test reference summaries never enter the loss or
+  development checkpoint score.
+- `method.py:backward_mle` weights each microbatch by its number of valid target
+  tokens. Averaging eight microbatch means equally would implement a different
+  objective when target lengths differ.
+- `method.py:train` restores the optimizer, scheduler, sampler and random states
+  on resume. It evaluates six checkpoints and breaks equal development scores by
+  the earlier update. E1/E2 load the selected checkpoint, not automatically step 300.
+- `evaluation.py:score_candidates` teacher-forces full candidates and averages
+  float32 token log probabilities. It does not compare the text produced by beam search.
+- `analysis.py:bootstrap` draws dialogue IDs with replacement and includes all
+  three associated pairs. The same draw supports a paired comparison between sizes.
+
+## Team integration still to do together
+
+The independent package can finish before the group submission. On 13 December,
+s341418 reviews s351677's completed package; on 14 December, s341418 helps check
+and edit the shared problem statement/abstract. The supervisor discussion, final
+IEEE page budget, group contribution page and official portal submission remain
+team responsibilities. Do not describe this owner's package as the entire project.
+
+## Actual results to study
+
+- Small/base selected updates: **150/50**, after evaluating all six scheduled checkpoints.
+- Test AlignScore: **0.767/0.811**; ROUGE-L: **0.366/0.408**. Base improved all seven
+  automatic quality measures while using more parameters, memory and generation time.
+- Generation: **0.470/0.656 seconds per example** on the same RTX 2080 Ti, float32,
+  batch one, four beams; model loading and metric scoring are excluded.
+- Intended-positive preferences: **53/60 and 56/60**. The paired five-percentage-point
+  difference has interval **[0, 10] percentage points**, so avoid claiming a clearly
+  positive preference effect. The mean likelihood-gap difference has interval
+  **[0.073, 0.161]** and describes a different quantity.
+- Source-length groups: **692/116/11** examples. Edit groups: **2/11/47** pairs.
+  Explain why the smallest groups cannot support confident general conclusions.
+- Explain Colin's speaker/cousin swap, Jackson's invented gaming career and the
+  intended positive's unsupported statement about an intention to fail. Read all six
+  interpretations in `analysis/examples_review.md`; do not memorize scores alone.
