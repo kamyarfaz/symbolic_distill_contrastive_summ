@@ -127,8 +127,9 @@ def analyze(seed=42):
                             f"### Dialogue\n\n{source['dialogue']}\n\n"
                             f"### Intended positive\n\n{source['positive']}\n\n"
                             f"### Intended negative\n\n{source['negative']}\n\n"
-                            "### Source-based interpretation\n\nPENDING: explain the factual difference using this dialogue, "
-                            "and separate observed evidence from a fluency/length hypothesis.\n")
+                            "### Source-based interpretation\n\nSee [the separate source review](examples_review.md) "
+                            "for the factual comparison and explicitly qualified hypotheses. "
+                            "This generated file contains source excerpts only; it is not review evidence.\n")
     paired = bootstrap(all_stress['base'], other=all_stress['small'])
     write_json(target / 'analysis_provenance.json', {'created': now(), 'code': provenance(),
                'seed': seed, 'inputs': [str(run_dir(size, seed).relative_to(PACKAGE))
