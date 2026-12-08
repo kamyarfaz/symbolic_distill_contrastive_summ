@@ -3,11 +3,11 @@
 - **Team:** 32, RAWR
 - **Topic:** T2 — Text Summarization / Paraphrasing
 - **Member order:** s341418 → s351677 → s364094 → s360905 → s359602
-- **Revised:** 6 December 2026
+- **Revised:** 8 December 2026
 - **Independent work starts:** 6 December 2026, for all five members
-- **Individual packages due:** **12 December 2026, 18:00 Europe/Rome**
-- **Target for the complete project:** **15 December 2026, 18:00 Europe/Rome**
-- **Recovery deadline if required work is blocked:** **18 December 2026, 18:00 Europe/Rome**
+- **Individual packages due:** **22 December 2026, 18:00 Europe/Rome**
+- **Recovery window for required fixes:** **25–27 December 2026**
+- **Final deadline for the complete project:** **30 December 2026, 18:00 Europe/Rome**
 
 ## 1. Working arrangement
 
@@ -21,21 +21,23 @@ Everyone follows the fixed protocol in this document and exports results in the 
 
 | Order | Student | Independent study | Required model runs | Package due |
 | --- | --- | --- | --- | --- |
-| 1 | **s341418** | MLE; source-length analysis; factual-error preference | Small + base fine-tuning | **12 Dec** |
-| 2 | **s351677** | SeqDistill; output-length analysis; factual-error preference | Small + base fine-tuning | **12 Dec** |
-| 3 | **s364094** | MarginContrast; loss implementation; margin analysis | Small + base fine-tuning | **12 Dec** |
-| 4 | **s360905** | PairContrast; representation objective; representation/preference analysis | Small + base fine-tuning | **12 Dec** |
-| 5 | **s359602** | Frozen-model benchmark; metric disagreement; label audit | Small + base inference only | **12 Dec** |
+| 1 | **s341418** | MLE; source-length analysis; factual-error preference | Small + base fine-tuning | **22 Dec** |
+| 2 | **s351677** | SeqDistill; output-length analysis; factual-error preference | Small + base fine-tuning | **22 Dec** |
+| 3 | **s364094** | MarginContrast; loss implementation; margin analysis | Small + base fine-tuning | **22 Dec** |
+| 4 | **s360905** | PairContrast; representation objective; representation/preference analysis | Small + base fine-tuning | **22 Dec** |
+| 5 | **s359602** | Frozen-model benchmark; metric disagreement; label audit | Small + base inference only | **22 Dec** |
 
-Everyone contributes implementation, experiments and analysis to **both E1 and E2**, then supplies their own report text and contribution statement. Target workload is **40 focused hours each**, including shared final assembly; unattended computation is additional. Equal effort is an estimate, reviewed on 8 and 11 December.
+Everyone contributes implementation, experiments and analysis to **both E1 and E2**, then supplies their own report text and contribution statement. Target workload is **40 focused hours each**, including shared final assembly; unattended computation is additional. Equal effort is an estimate, reviewed on 13 and 18 December.
 
-**15 December is the planned finish.** Use 16–18 December only to recover missing required work, not to add experiments. This revision supersedes all previous dates, including the earlier PDF plan. The professor's official submission rule remains separate.
+**30 December is the final internal deadline.** Deliver individual packages on 22 December so that peer review, recovery, report assembly and oral preparation fit before the final deadline. Use 25–27 December to recover missing required work and address review findings. This revision supersedes previous internal schedule dates, including those in the earlier team PDF plan. The professor's official submission rule remains separate.
+
+**Carry completed work forward.** The five assignments, equal-effort budget, data splits, model settings, evaluation rules and protocol identifiers remain unchanged. Review existing artifacts before scheduling remaining work; do not rerun completed experiments solely because the deadline moved. Each owner updates their own `status.md` with completed work, remaining tasks and the revised dates.
 
 ### How each student should use this file with AI
 
 1. Give the AI **this entire Markdown file**, not just the task table. Copy the prompt under your own student ID in Section 5.
 2. Give it access to the team repository and, if available, `Projects2026-2027.pdf` and `2025.coling-main.302.pdf`. These PDFs are in the project workspace but are not assumed to be tracked in Git. The paper link is in Section 9.
-3. Have the AI implement **only your package**, following Sections 4 and 6. It must create the command interface described here; those commands are planned deliverables and do not exist yet.
+3. Have the AI inspect and implement **only your package**, following Sections 4 and 6. It must provide the command interface described here, preserving completed work and implementing any missing pieces. Determine what already exists from that package's files and genuine run artifacts.
 4. Provide your available computing environment. The AI can prepare code and documentation while downloads or GPU access are being arranged. It must identify unavailable resources and give exact remaining commands, rather than claim an unexecuted experiment succeeded.
 5. Read and understand the implementation, review genuine outputs and complete your contribution statement. AI assistance does not replace the professor's requirement that you explain your own work and the project at the oral discussion.
 
@@ -57,7 +59,7 @@ Each package needs only existing repository data, public model/evaluator downloa
 
 The grading categories are report (2 points), reproducibility (1), oral discussion (2), extensions (3), and individual contribution (2). Each extension can earn up to 1.5 extension points; the proposed studies do not guarantee full marks.
 
-**15 December is our target internal deadline, with 18 December reserved for recovery.** The equal-effort estimate and the specific experimental choices below are team planning decisions, not additional professor requirements.
+**30 December 2026, 18:00 Europe/Rome, is our final internal deadline.** The equal-effort estimate and the specific experimental choices below are team planning decisions, not additional professor requirements. Check the chosen examination session's official submission date separately and meet it if it is earlier.
 
 ## 3. Goal and research questions
 
@@ -122,7 +124,7 @@ Read the upstream implementation to understand it. A small local implementation 
 
 ### 5.1 — s341418: MLE study
 
-**Owned directory:** `work_packages/s341418/` · **method ID:** `mle` · **due:** 12 Dec.
+**Owned directory:** `work_packages/s341418/` · **method ID:** `mle` · **due:** 22 Dec.
 
 **Read first:** paper Sections 3.2 and 4 and Appendix A.4; `finetuning/run_summarization.py`, `finetuning/trainer.py`, and `INITIAL_REVIEW.md`.
 
@@ -152,7 +154,7 @@ changes, findings and limitations so I can defend the work at the oral exam.
 
 ### 5.2 — s351677: SeqDistill study
 
-**Owned directory:** `work_packages/s351677/` · **method ID:** `seqdistill` · **due:** 12 Dec.
+**Owned directory:** `work_packages/s351677/` · **method ID:** `seqdistill` · **due:** 22 Dec.
 
 **Read first:** paper Section 3.2.1 and Appendix A.4; `finetuning/run_summarization.py`, `finetuning/trainer.py`, and the nested augmented data schema.
 
@@ -181,7 +183,7 @@ Do not depend on other packages. Explain the method and evidence for my oral.
 
 ### 5.3 — s364094: MarginContrast study
 
-**Owned directory:** `work_packages/s364094/` · **method ID:** `margincontrast` · **due:** 12 Dec.
+**Owned directory:** `work_packages/s364094/` · **method ID:** `margincontrast` · **due:** 22 Dec.
 
 **Read first:** paper Section 3.2.2, Equations 2–3 and Appendix A.4; all files in `margin_contrast/`.
 
@@ -210,7 +212,7 @@ Explain the loss and empirical conclusions so I can defend my contribution.
 
 ### 5.4 — s360905: PairContrast study
 
-**Owned directory:** `work_packages/s360905/` · **method ID:** `paircontrast` · **due:** 12 Dec.
+**Owned directory:** `work_packages/s360905/` · **method ID:** `paircontrast` · **due:** 22 Dec.
 
 **Read first:** paper Section 3.2.2, Equation 4 and Appendix A.4; all files in `pair_contrast/`.
 
@@ -239,7 +241,7 @@ Do not depend on another package. Explain the objective/results for my oral.
 
 ### 5.5 — s359602: Frozen-model benchmark and metric analysis
 
-**Owned directory:** `work_packages/s359602/` · **method ID:** `frozen` · **due:** 12 Dec.
+**Owned directory:** `work_packages/s359602/` · **method ID:** `frozen` · **due:** 22 Dec.
 
 **Read first:** paper Sections 4–5 and Appendix A.3; `evaluation/align_score.py`, `evaluation/unieval.py`, and the official evaluator instructions linked in Section 6.
 
@@ -280,7 +282,7 @@ Common evaluation rules are shared infrastructure. Main ownership is claimed for
 
 ## 6. Common contract for every student's AI
 
-These are implementation requirements for the future packages, not claims that training, tests or experiments have already run. The AI should implement the required interfaces in its owner's directory and explain any necessary environment adjustment.
+These are implementation requirements for every package, not evidence that training, tests or experiments have run. Determine completion from the owner's actual artifacts and logs. The AI should implement missing interfaces in its owner's directory and explain any necessary environment adjustment.
 
 ### 6.1 Inputs, environments and training settings
 
@@ -453,17 +455,18 @@ All dates are **December 2026**, with deadlines at **18:00 Europe/Rome**. Every 
 
 | Date | What every member completes |
 | --- | --- |
-| **6–7 Dec** | Read the brief and paper; establish the owned directory and environment; implement data preparation and the split manifest; record the available compute route. |
-| **8 Dec** | Finish a short end-to-end pilot using training/development data: objective, checkpoint reload, generation, AlignScore, UniEval, ROUGE and likelihood scoring. Benchmark both model sizes on a few examples. Record measured runtime and the estimated cost of all remaining runs in `status.md`. |
-| **9–10 Dec** | Complete the two mandatory E1 configurations and their test predictions/scores. Freeze checkpoints using development results only. Raise the proposed E1/E2 scope with Lorenzo Vaiani at the consulting opportunity listed for 9 Dec. |
-| **11 Dec** | Finish E2 for both sizes, uncertainty estimates, owned analyses and example inspection. Review remaining effort; stop optional work. |
-| **12 Dec** | **Deliver the complete individual package:** code, environments, configurations, real results, plots/tables, report fragment, contribution statement and exact reproduction commands. |
-| **13 Dec** | Each member checks one completed package's documentation/artifacts using the review rotation below; each owner addresses feedback in their own directory. |
-| **14 Dec** | Combine tables and report fragments, check page limits and contribution ownership, and rehearse the oral discussion together. |
-| **15 Dec** | **Target finish:** complete internal code/report/result package by 18:00. |
-| **16–18 Dec, only if needed** | Resolve recorded blockers or incomplete required results; final recovery deadline **18 Dec, 18:00**. No expansion of scope. |
+| **8–10 Dec** | Review progress since the original 6 Dec start. Read the brief and paper; finish any missing environment setup, data preparation and split manifest; record compute access and remaining tasks in `status.md`. Raise the proposed E1/E2 scope with Lorenzo Vaiani at the 9 Dec consulting session listed in the brief, subject to the course calendar. |
+| **11–13 Dec** | Finish the owned implementation and short end-to-end pilots using train/dev only: objective or frozen inference, checkpoint reload, generation, AlignScore, UniEval, ROUGE and likelihood scoring. Benchmark both model sizes. By **13 Dec**, record measured runtime, the estimated cost of remaining runs and any blockers. Preserve evidence from already completed pilots/runs. |
+| **14–18 Dec** | Complete both mandatory E1 configurations and all 819 test predictions/scores per size. Select trained checkpoints using development results only. Finish the owned E1/resource analysis; review remaining effort on **18 Dec**. Use the 16 Dec consulting session listed in the brief for unresolved methodology questions, subject to the course calendar. |
+| **19–21 Dec** | Finish E2 for both sizes, uncertainty estimates, owned analyses, example inspection and the assigned human audit where applicable. Prepare the report fragment, contribution statement and reproduction instructions. |
+| **22 Dec** | **Individual delivery by 18:00:** all five members deliver their complete independent package, including code, environments, configurations, genuine results, plots/tables, report text and exact reproduction commands. Record any missing evidence explicitly. |
+| **23–24 Dec** | Each member reviews one delivered package using the rotation below; each owner addresses findings in their own directory. Use the 23 Dec consulting session listed in the brief for unresolved scope/interpretation questions, subject to the course calendar. |
+| **25–27 Dec, if needed** | Recover missing required results and resolve review findings. Close required fixes by **27 Dec, 18:00**, leaving time for final assembly. This is contingency time within the 30 Dec deadline. |
+| **28 Dec** | Combine final tables and report fragments; compile the IEEE report; check page limits, contribution ownership, citations and reproducibility references. |
+| **29 Dec** | Review the assembled code/report/result archive and rehearse the oral discussion together. Every member verifies their own figures, findings and contribution statement. Resolve remaining presentation or packaging issues. |
+| **30 Dec** | **Final internal delivery by 18:00:** complete code, report, results and reproduction package, with all five members' contributions included and oral preparation complete. |
 
-**Feasibility gate on 8 December:** this is a compressed plan, conditional on working compute and evaluator access. Include training, six development evaluations, final generation, final scoring and E2 in the estimate; reserve time for failures. If the measured budget cannot meet 12 December, record the affected tasks immediately and use the recovery window. Microbatches of one dialogue with gradient accumulation, memory-saving model settings, evaluation in separate environments and resuming saved work are the first remedies. Do not silently drop a model size, metric, extension or student contribution. Any necessary scope change must be recorded here and discussed with the team/professor; an incomplete run remains incomplete.
+**Feasibility gate on 13 December; progress review on 18 December:** use measured compute and evaluator timings to plan all remaining work. Include training, six development evaluations, final generation, final scoring and E2 where applicable; reserve time for failures. If the measured budget cannot meet 22 December, record the affected tasks immediately and agree recovery actions that finish by 27 December. Microbatches of one dialogue with gradient accumulation, memory-saving model settings, evaluation in separate environments and resuming saved work are the first remedies. Do not silently drop a model size, metric, extension or student contribution. Any necessary scope change must be recorded here and discussed with the team/professor; an incomplete run remains incomplete. The recovery window does not extend the final 30 December deadline.
 
 ### Equal workload budget
 
@@ -476,13 +479,13 @@ All dates are **December 2026**, with deadlines at **18:00 Europe/Rome**. Every 
 | Report, reproduction guide, review and final assembly | 8 |
 | **Total** | **40** |
 
-This means approximately 4–5 focused hours per day over the available working period, plus unattended compute. The simpler MLE/SeqDistill objectives are balanced by additional analyses; s359602 replaces training implementation with benchmark, metric-comparison, audit and aggregation implementation. Contrastive owners spend more implementation time on objectives and checkpoint/generation compatibility. Rebalance optional detail on 8 and 11 December if actual effort differs; do not transfer one person's entire extension contribution to another.
+Budget the same **40 focused hours per member** across the longer calendar, counting work already completed; approximately 2–3 hours on 15–20 active workdays is a planning guide, plus unattended compute. Each person schedules their own hours around the shared milestones. The simpler MLE/SeqDistill objectives are balanced by additional analyses; s359602 replaces training implementation with benchmark, metric-comparison, audit and aggregation implementation. Contrastive owners spend more implementation time on objectives and checkpoint/generation compatibility. Rebalance optional detail on 13 and 18 December if actual effort differs; do not transfer one person's entire extension contribution to another.
 
 ### Shared finishing work without a research dependency
 
-- **Review rotation on 13 Dec:** s341418 reviews s351677; s351677 reviews s364094; s364094 reviews s360905; s360905 reviews s359602; s359602 reviews s341418. Reviews happen after independent package delivery.
-- **Report assembly on 14 Dec:** everyone supplies a ready-to-include LaTeX fragment and a concise contribution paragraph. s341418 checks the problem statement/abstract; s351677 checks experimental settings and data; s364094 checks loss equations; s360905 checks results/conclusions; s359602 checks tables/captions and reproducibility references. Each supplies edits; no one is assigned all of the team's writing.
-- Use one shared session to assemble and compile the IEEE report, resolve page limits and prepare the final archive. Each member verifies their own results and rehearses a roughly 3-minute explanation, leaving time for questions within the 20-minute overall discussion.
+- **Review rotation on 23–24 Dec:** s341418 reviews s351677; s351677 reviews s364094; s364094 reviews s360905; s360905 reviews s359602; s359602 reviews s341418. Reviews happen after independent package delivery.
+- **Report assembly on 28 Dec:** everyone supplies a ready-to-include LaTeX fragment and a concise contribution paragraph. s341418 checks the problem statement/abstract; s351677 checks experimental settings and data; s364094 checks loss equations; s360905 checks results/conclusions; s359602 checks tables/captions and reproducibility references. Each supplies edits; no one is assigned all of the team's writing.
+- Use a shared assembly session on **28 Dec** and an archive review/oral rehearsal on **29 Dec**. Each member verifies their own results and rehearses a roughly 3-minute explanation, leaving time for questions within the 20-minute overall discussion. All members confirm final readiness by **30 Dec, 18:00 Europe/Rome**.
 
 ## 8. Final assembly and completion criteria
 
@@ -512,7 +515,7 @@ Compute access remains an individual setup requirement. The local NVIDIA tool re
 
 - **Professor's brief:** `Projects2026-2027.pdf`, supplied in the DNLP workspace and through course materials; it governs the project requirements.
 - **Paper:** Rongxin Zhu, Jey Han Lau and Jianzhong Qi. [Factual Dialogue Summarization via Learning from Large Language Models](https://aclanthology.org/2025.coling-main.302/). COLING 2025, pp. 4474–4492, including the appendices.
-- **Team repository:** [kamyarfaz/symbolic_distill_contrastive_summ](https://github.com/kamyarfaz/symbolic_distill_contrastive_summ). This revision replaces the deadlines and task detail recorded in `893fe7e` and the earlier allocation in `b764c0c`.
+- **Team repository:** [kamyarfaz/symbolic_distill_contrastive_summ](https://github.com/kamyarfaz/symbolic_distill_contrastive_summ). The 8 Dec schedule revision supersedes the internal deadlines in `59d443e` and earlier team plans; the independent assignments and experimental protocol remain as specified above.
 - **Upstream:** [731935354/symbolic_distill_contrastive_summ](https://github.com/731935354/symbolic_distill_contrastive_summ); inherited implementation reviewed from `d29d2bc`.
 - **Checkpoints:** Google's [FLAN-T5-small](https://huggingface.co/google/flan-t5-small) and [FLAN-T5-base](https://huggingface.co/google/flan-t5-base).
 - **Membership:** supplied official-assignment roster for Team 32, RAWR.
