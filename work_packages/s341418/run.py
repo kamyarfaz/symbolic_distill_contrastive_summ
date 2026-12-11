@@ -5,7 +5,11 @@ import argparse
 import json
 import sys
 import traceback
-from common import PACKAGE, run_dir, command_lock, append_event, read_json, atomic_text, now
+from common import (PACKAGE, REPOSITORY, run_dir, command_lock, append_event,
+                    read_json, read_jsonl, atomic_text, now)
+
+STATUS_BEGIN = '<!-- BEGIN AUTOMATED STATUS -->'
+STATUS_END = '<!-- END AUTOMATED STATUS -->'
 
 
 def parser():
@@ -34,24 +38,77 @@ def parser():
 
 
 def refresh_status(last=None):
-    lines = ['# s341418 MLE status', '', f'Updated: {now()}', '',
-             'Individual delivery: **12 December 2026**. Project target: **15 December**; recovery: **18 December**.', '',
-             'Eight-hour progress review: `dnlp-s341418-progress-check` in the Codex chat.', '',
-             '## Experiment evidence', '', '| Model | Training | E1 metrics | E2 scoring |', '| --- | --- | --- | --- |']
+    """Refresh observed evidence while retaining the owner's review notes verbatim."""
+    plan = REPOSITORY / 'PROJECT_PLAN.md'
+    labels = ('- **Individual packages due:**', '- **Recovery window for required fixes:**',
+              '- **Final deadline for the complete project:**')
+    schedule = [line for line in plan.read_text(encoding='utf-8').splitlines()
+                if line.startswith(labels)] if plan.exists() else []
+    lines = ['# s341418 MLE status', '', f'Snapshot updated: {now()}', '',
+             '## Current schedule', '',
+             'Source: [PROJECT_PLAN.md](../../PROJECT_PLAN.md); its current schedule takes precedence.', '',
+             *(schedule or ['Schedule unavailable here; consult the current team plan.']), '',
+             '## Experiment evidence', '',
+             '| Model | Training / local checkpoint | E1 metrics | E2 pair rows |',
+             '| --- | --- | --- | --- |']
     for size in ('small', 'base'):
         directory = run_dir(size)
-        config = read_json(directory / 'config.json') if (directory / 'config.json').exists() else {}
-        metrics = read_json(directory / 'metrics.json') if (directory / 'metrics.json').exists() else {}
-        stress = 'present; validate counts' if (directory / 'stress_scores.jsonl').exists() else 'not run'
-        lines.append(f'| {size} | {config.get("status", "not run")} | {metrics.get("status", "not run")} | {stress} |')
-    lines += ['', '## Latest command', '', json.dumps(last, ensure_ascii=False) if last else 'See `logs/commands.jsonl`.',
+        try:
+            config = read_json(directory / 'config.json') if (directory / 'config.json').exists() else {}
+            metrics = read_json(directory / 'metrics.json') if (directory / 'metrics.json').exists() else {}
+            exports = {}
+            for name in ('predictions', 'per_example_scores', 'stress_scores'):
+                path = directory / f'{name}.jsonl'
+                exports[name] = read_jsonl(path) if path.exists() else []
+            predictions, scores, pairs = (exports[name] for name in
+                                          ('predictions', 'per_example_scores', 'stress_scores'))
+            training = config.get('status', 'not run')
+            if training == 'trained':
+                checkpoint = directory / (config.get('selected_checkpoint') or '__missing__')
+                weights = config.get('checkpoint_weights_sha256', {})
+                present = bool(weights) and all((checkpoint / name).is_file() for name in weights)
+                training += '; checkpoint present' if present else '; checkpoint missing locally'
+            e1_complete = (metrics.get('status') == 'complete' and metrics.get('n_test') == 819
+                           and len(predictions) == len(scores) == 819
+                           and len({row['id'] for row in predictions}) == 819
+                           and {row['id'] for row in predictions} == {row['id'] for row in scores})
+            e1 = f'{"complete" if e1_complete else "incomplete"}; {len(predictions)} predictions / {len(scores)} scores'
+            unique_pairs = len({(row['dialogue_id'], row['pair_index']) for row in pairs})
+            stress = f'{len(pairs)} rows / {unique_pairs} unique pairs (expected 60)'
+            lines.append(f'| {size} | {training} | {e1} | {stress} |')
+        except (OSError, ValueError, KeyError, TypeError) as exc:
+            detail = str(exc).replace('|', '/').replace('\n', ' ')
+            lines.append(f'| {size} | Artifact error: {detail} | unknown | unknown |')
+    journal = PACKAGE / 'logs' / 'commands.jsonl'
+    events = read_jsonl(journal) if journal.exists() else []
+    finished = [event for event in events if event.get('status') in ('succeeded', 'failed')]
+    acceptance = [event for event in finished if event.get('argv') == ['check', '--stage', 'complete']]
+    latest = last or (finished[-1] if finished else None)
+    lines += ['', 'This snapshot reads saved metadata and row counts; it does not rerun training, metrics or acceptance checks.',
+              '', '## Latest recorded full acceptance check', '',
+              json.dumps(acceptance[-1], ensure_ascii=False) if acceptance else 'No full acceptance outcome recorded.',
+              '', '## Latest command', '', json.dumps(latest, ensure_ascii=False) if latest else 'No command outcome recorded.',
               '', '## Completion rules', '',
               '- Code and automated checks do not substitute for the two real model experiments.',
               '- Run `check --stage complete` to find missing outputs and report interpretations.',
               '- Required pipeline and exact commands: [README.md](README.md).',
               '- Current environment details and blockers: [IMPLEMENTATION_NOTES.md](IMPLEMENTATION_NOTES.md).',
               '- The report and contribution statement must distinguish AI-assisted code from student-reviewed analysis.', '']
-    atomic_text(PACKAGE / 'status.md', '\n'.join(lines))
+    generated = STATUS_BEGIN + '\n' + '\n'.join(lines) + STATUS_END
+    path = PACKAGE / 'status.md'
+    existing = path.read_text(encoding='utf-8') if path.exists() else ''
+    if STATUS_BEGIN in existing or STATUS_END in existing:
+        if (existing.count(STATUS_BEGIN) != 1 or existing.count(STATUS_END) != 1
+                or existing.index(STATUS_BEGIN) >= existing.index(STATUS_END)):
+            raise ValueError('Malformed status markers; refusing to overwrite owner notes')
+        before, rest = existing.split(STATUS_BEGIN, 1)
+        _, after = rest.split(STATUS_END, 1)
+        content = before + generated + after
+    else:
+        # A legacy/unmarked file may contain human notes. Retain it until its owner
+        # explicitly organizes it; never guess which paragraphs are disposable.
+        content = generated + '\n\n' + existing
+    atomic_text(path, content)
 
 
 def dispatch(args):

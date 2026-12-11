@@ -57,12 +57,35 @@ board memory or power measurements from NVML. See `method_notes.md` for dependen
 - No additional training is required for the assigned baseline. A repeat on this
   machine took about 38 minutes for the full execution pipeline, excluding setup,
   download time and qualitative writing; this is a measured reference, not a guarantee.
-- The **12 December individual deadline is met for the implemented experimental
-  package**. Student sign-off/oral preparation, the 13 December peer review and
-  14 December shared-report edits remain. The **15 December team target remains
-  feasible for this contribution**, but the other four packages have not been
-  assessed here; retain 18 December as the team's agreed recovery date.
+- The implemented experimental package was completed ahead of its individual
+  deadline. Student sign-off/oral preparation and shared peer review/report edits
+  remain. The original delivery dates were superseded by the 8 December revision
+  of `PROJECT_PLAN.md`; use that file's current schedule. The other four packages
+  have not been assessed here.
 - Professor requirements were rechecked against `Projects2026-2027.pdf`: report in
   English/IEEE LaTeX with the 4+3+1 page limits, distinct main contribution to both
   extensions, mandatory final contribution page and understanding of the full project.
   This package does not claim supervisor approval, final group submission or a grade.
+
+## Status and delivery maintenance — 12 December 2026
+
+- Reused the completed 6 December experiments and their original provenance.
+- Corrected the CLI status generator to read the current team deadlines, report
+  actual artifact counts/checkpoint presence, and retain the owner's review notes.
+  The latest recorded acceptance check is displayed separately from the latest command.
+- Updated current delivery/oral guidance for 22 December individual delivery,
+  23–24 December peer review, recovery through 27 December, report assembly on
+  28 December, rehearsal on 29 December and final delivery on 30 December.
+- Changed the existing progress-review automation to every six hours. No duplicate
+  automation or training pipeline was started.
+- Executed `python -m pytest -q work_packages/s341418/test_package.py
+  work_packages/s341418/test_status.py` with the package interpreter: **30 passed**
+  in 5.57 seconds. Nine new status regressions cover changing plan dates, preservation
+  of owner notes, missing/duplicate artifacts, absent plans and malformed markers.
+  Evidence: `logs/validation-2026-12-12.txt`.
+- Executed `run.py check --stage complete` again against the existing real artifacts:
+  **complete**, two models, 819 predictions and 60 stress pairs per model. The check
+  revalidated data, checkpoint hashes, development selection, output IDs/counts and
+  numerical consistency. Evidence: `logs/completion-check-2026-12-12.txt` and the
+  timestamped command journal. Training and evaluation metrics were not rerun.
+- The package interpreter's `pip check` reported **no broken requirements**.

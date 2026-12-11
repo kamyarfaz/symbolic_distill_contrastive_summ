@@ -48,11 +48,13 @@ numeric answers; this guide deliberately contains no invented scores.
 
 ## Team integration still to do together
 
-The independent package can finish before the group submission. On 13 December,
-s341418 reviews s351677's completed package; on 14 December, s341418 helps check
+The independent package can finish before the group submission. On 23–24 December,
+s341418 reviews s351677's completed package; on 28 December, s341418 helps check
 and edit the shared problem statement/abstract. The supervisor discussion, final
 IEEE page budget, group contribution page and official portal submission remain
-team responsibilities. Do not describe this owner's package as the entire project.
+team responsibilities. Rehearse on 29 December for the final internal delivery on
+30 December. Follow the current `PROJECT_PLAN.md` if these dates change.
+Do not describe this owner's package as the entire project.
 
 ## Actual results to study
 

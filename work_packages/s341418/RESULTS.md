@@ -49,6 +49,7 @@ The [source-based review](analysis/examples_review.md) covers the three lowest-g
 - [Final tables and figure](analysis/), [report fragment](report.tex), [contribution statement](contribution.md), [oral guide](oral_notes.md).
 - Exact reproduction commands and dependency adaptations: [README.md](README.md).
 - Unit-check evidence: [validation-final.txt](logs/validation-final.txt). Full acceptance: [completion-check.txt](logs/completion-check.txt).
+- Delivery recheck on 12 December: [30 passing checks](logs/validation-2026-12-12.txt) and [full acceptance](logs/completion-check-2026-12-12.txt). These rechecks reuse the original experimental outputs; they are not new training or metric runs.
 - Models/checkpoints remain local and ignored by Git; their hashes and exact retraining procedure are included.
 - Student review and oral preparation remain necessary. Group peer review, shared IEEE report assembly, supervisor consultation and portal submission remain team work.
 

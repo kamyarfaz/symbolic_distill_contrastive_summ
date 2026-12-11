@@ -32,7 +32,7 @@ can create new run directories. Existing run configurations are deliberately pro
 against silent overwrites.
 
 ```bash
-git clone --branch work/s341418 https://github.com/kamyarfaz/symbolic_distill_contrastive_summ.git rawr-mle-reproduction
+git clone --branch main https://github.com/kamyarfaz/symbolic_distill_contrastive_summ.git rawr-mle-reproduction
 cd rawr-mle-reproduction
 RAWR_PACKAGE=work_packages/s341418
 mkdir "$RAWR_PACKAGE/reference_artifacts"
@@ -100,7 +100,7 @@ RAWR_PACKAGE=work_packages/s341418
 RAWR_PYTHON="$PWD/$RAWR_PACKAGE/.venv/bin/python"
 "$RAWR_PYTHON" "$RAWR_PACKAGE/run.py" prepare --data-root data
 "$RAWR_PYTHON" "$RAWR_PACKAGE/run.py" check --stage data
-"$RAWR_PYTHON" -m pytest -q "$RAWR_PACKAGE/test_package.py"
+"$RAWR_PYTHON" -m pytest -q "$RAWR_PACKAGE/test_package.py" "$RAWR_PACKAGE/test_status.py"
 ```
 
 Both input files are JSON Lines. One augmented dialogue (row 38, corresponding to test
@@ -185,7 +185,16 @@ above from the unchanged public inputs and locked assets. They remain locally av
 under `runs/flan-t5-<size>/seed-42/checkpoints/`; this path alone is not the reproduction method.
 
 Use `run.py status` for a concise evidence-based snapshot and `logs/commands.jsonl` for
-command outcomes. `check --stage complete` intentionally exits nonzero while experiments,
+command outcomes. The snapshot reads deadlines directly from the repository's current
+`PROJECT_PLAN.md`, counts saved E1/E2 rows, reports local checkpoint availability and
+shows the latest recorded full acceptance outcome. Refreshing status does not rerun
+experiments or establish a new acceptance result. Personal review notes outside the
+`BEGIN AUTOMATED STATUS` / `END AUTOMATED STATUS` markers are preserved; an unmarked
+legacy file is retained beneath the new snapshot rather than discarded.
+
+Progress reviews in the owner's Codex chat are scheduled every six hours under
+`dnlp-s341418-progress-check`. This is a local chat automation, not a GitHub Action or
+a dependency needed to reproduce the package. `check --stage complete` intentionally exits nonzero while experiments,
 required analyses or report interpretations are missing. Unit-test fixtures are kept in
 temporary directories and are never exported as experiment results.
 
