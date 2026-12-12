@@ -67,5 +67,21 @@ downloads/setup and interpretation. No unresolved compute dependency blocks the 
 package. Student review and shared finishing work remain; the other four packages have
 not been assessed here. Use the current schedule displayed above.
 
+## Remaining delivery work prepared — 12 December
+
+See [delivery/README.md](delivery/README.md) for the dated task record through
+30 December. Abstract and problem-statement drafts, a contribution paragraph,
+s351677 review procedure, a three-minute oral script/question guide, a local demo
+and an archive exporter are prepared. These are preparation artifacts; the absent
+teammate review, shared report integration, student rehearsal and official submission
+remain incomplete. At inspection, remote main `123d906` contained only s341418 and
+there were no open PRs with a teammate package.
+
+The user requested continued completion of all assigned tasks on 12 December.
+The existing six-hour automation was updated to act on available remaining work,
+preserve completed experiments and report missing inputs until 30 December,
+18:00 Europe/Rome. Its saved ACTIVE state, interval and cutoff were verified;
+future run records establish what actually executes.
+
 Measured results: [RESULTS.md](RESULTS.md). Detailed execution/dependency history:
 [IMPLEMENTATION_NOTES.md](IMPLEMENTATION_NOTES.md).

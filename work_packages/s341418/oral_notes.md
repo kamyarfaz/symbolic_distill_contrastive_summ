@@ -1,5 +1,9 @@
 # What s341418 should be able to explain
 
+Use [the three-minute script and question guide](delivery/oral_rehearsal.md) for
+structured practice and [the local demonstration](delivery/demo.md) for inference.
+Record an actual human rehearsal only after it happens.
+
 1. **Task:** a dialogue goes in; a short summary supported by that dialogue comes out.
 2. **Your method:** maximum-likelihood training increases the probability of tokens in the
    human reference. Unlike teammates' distilled/contrastive methods, it never trains on
