@@ -14,6 +14,11 @@
 - Counted **248 whitespace-delimited words** in the abstract excluding LaTeX comments.
 - Parsed `export_archive.py` with Python's AST parser. This establishes syntax only;
   actual export outcomes are printed by the exporter and stored in each ZIP manifest.
+- Executed the exporter on source commit `43e8d37a6df2`: 139 source files and two
+  metadata/checksum files were packaged. ZIP read-back verification passed. After
+  extraction, `sha256sum -c SHA256SUMS` passed all 140 listed entries. Both local
+  checkpoint hashes matched the run metadata. Weights were omitted as documented.
+  Later archive exports identify their own revision in `DELIVERY_MANIFEST.json`.
 - Checked relative Markdown links in the new delivery guides and edited entry points;
   no missing local targets were found at inspection.
 - Inspected the saved automation: ACTIVE, every six hours, ending 30 December 2026

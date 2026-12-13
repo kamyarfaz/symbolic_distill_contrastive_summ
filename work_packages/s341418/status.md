@@ -83,5 +83,13 @@ preserve completed experiments and report missing inputs until 30 December,
 18:00 Europe/Rome. Its saved ACTIVE state, interval and cutoff were verified;
 future run records establish what actually executes.
 
+The prepared materials are published in
+[PR #3](https://github.com/kamyarfaz/symbolic_distill_contrastive_summ/pull/3).
+The individual archive exporter was executed; its initial snapshot passed ZIP
+read-back and all 140 extracted checksum entries. The user confirmed that the
+missing teammate package/shared report will be added to this same repository.
+At the follow-up inspection, main still contained only s341418; no review of
+the absent package or integration into a shared report has been completed.
+
 Measured results: [RESULTS.md](RESULTS.md). Detailed execution/dependency history:
 [IMPLEMENTATION_NOTES.md](IMPLEMENTATION_NOTES.md).

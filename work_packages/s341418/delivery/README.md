@@ -19,7 +19,7 @@ not the complete team report.
 | 23–24 Dec | Review s351677's SeqDistill package | Waiting for the package | [Review record and exact procedure](review_s351677.md). Only s341418 was available locally and on remote main at the 12 Dec inspection. |
 | 25–27 Dec | Resolve findings about the MLE package | Awaiting findings | Read feedback from s359602, who reviews s341418. Record concrete fixes and evidence here. No outstanding technical defect is currently recorded. |
 | 28 Dec | Check/edit shared problem statement and abstract | Owned drafts prepared; final integration waiting | [Problem statement](problem_statement.tex), [abstract draft](abstract_draft.tex), [integration notes](report_integration.md). Other methods' results and the shared report are not available yet. |
-| 29 Dec | Check own archive/results and rehearse a three-minute explanation | Archive tooling and rehearsal materials prepared | [Archive procedure](archive.md), [speaking script and questions](oral_rehearsal.md). Human rehearsal and final assembled-report checks remain pending. |
+| 29 Dec | Check own archive/results and rehearse a three-minute explanation | Individual snapshot exported/verified; rehearsal materials prepared | [Archive procedure](archive.md), [speaking script and questions](oral_rehearsal.md). Regenerate after final accepted changes; human rehearsal and final assembled-report checks remain pending. |
 | 30 Dec | Confirm individual and shared readiness | Individual technical delivery ready; team sign-off pending | Recheck every unfinished row and the final checklist below. Do not equate this package with all five completed studies. |
 
 ## How continuing work is handled
@@ -30,6 +30,11 @@ Its ACTIVE state, six-hour interval and deadline cutoff were confirmed in the sa
 configuration. Future execution still depends on the computer/app being available.
 It should inspect the current plan, this record, Git status, remote branches/PRs and
 real artifacts before choosing a remaining task. It must preserve completed runs.
+
+**Confirmed input location:** the user confirmed that s351677's package and the
+shared LaTeX report will be added to this same GitHub repository. Inspect its main
+branch and relevant delivery PRs on each scheduled check. Their exact paths/commits
+will be recorded when they arrive; no separate upload location is needed.
 
 When s351677's package arrives, review it and save findings in this directory, with
 the reviewed commit and concrete file references. Leave repairs to that package's owner.
@@ -82,3 +87,14 @@ the 30 December deadline and report any remaining dependency explicitly.
   remaining owned writing, peer-review procedure, rehearsal material and archive tool.
   Updated and verified the existing six-hour automation to continue these tasks until
   the final deadline. No new training, test-set tuning or scope change was performed.
+- **Delivery publication:** [PR #3](https://github.com/kamyarfaz/symbolic_distill_contrastive_summ/pull/3)
+  contains these materials. It was open with no reviews/check runs at the follow-up
+  inspection. Commit `43e8d37a6df2` was exported as an individual ZIP containing
+  139 source files plus a manifest and checksum list. Extraction followed by
+  `sha256sum -c SHA256SUMS` passed all 140 checksum entries; both local checkpoint
+  hashes matched. The ZIP omits the large weights. Regenerate from the latest
+  accepted revision for the final handoff; each archive records its own commit.
+- **Follow-up:** the user confirmed that teammate inputs will arrive in this
+  repository. Remote main remained `123d906` with only the s341418 package; the
+  only open PR was the owned delivery PR. No new experiment, teammate result or
+  peer-review finding was available.

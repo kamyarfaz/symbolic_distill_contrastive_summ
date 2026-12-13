@@ -11,7 +11,8 @@ confirmation to s341418.
 
 ## Review identity
 
-- Package path or supplied link: pending.
+- Package destination: the user confirmed this same GitHub repository; exact
+  delivered path/commit is pending. Inspect main and delivery PRs when available.
 - Reviewed full commit/hash: pending.
 - Review date and environment: pending.
 - Commands actually executed and exit outcomes: none for the missing package.
