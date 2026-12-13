@@ -1,0 +1,40 @@
+% Fragment for the shared IEEE report. Citation key is defined in preview.tex.
+% Prepared by AI for s341418; shared integration and student review remain pending.
+Given a dialogue $x=(u_1,\ldots,u_m)$ containing speaker-labelled utterances,
+dialogue summarization produces a concise text $\hat y$ describing its salient
+events, entities and relations. Desired summaries preserve source-supported
+information while avoiding unsupported statements and incorrect speaker attribution.
+Following Zhu et al.~\cite{zhu2025factual}, we study learning signals for factual
+dialogue summarization. Our team design includes human-reference maximum likelihood
+(MLE), sequence distillation, two contrastive objectives and a frozen-checkpoint
+reference condition. Each condition has a distinct owner.
+
+For MLE, let $\mathcal D_{\mathrm{tr}}$ contain dialogue--human-summary pairs.
+For a batch $B$, the objective is
+\begin{equation}
+\mathcal L_{\mathrm{MLE}}(\theta;B)=
+-\frac{\sum_{(x,y)\in B}\sum_{t=1}^{n_y}
+\log p_\theta(y_t\mid x,y_{<t})}
+{\sum_{(x,y)\in B}n_y},
+\end{equation}
+where $n_y$ counts valid target tokens including EOS and excludes padding and
+decoder-start tokens. Training targets are limited to 128 tokens; model sources
+include the literal \texttt{summarize: } prefix and are limited to 512 tokens.
+Development AlignScore selects the checkpoint; held-out test references do not
+enter optimization or checkpoint selection.
+
+Our first extension studies quality and resource differences between FLAN-T5-small
+and FLAN-T5-base. Our second compares an intended positive summary $y^+$ with a
+corruption $y^-$ from a held-out dialogue. Define
+\begin{equation}
+\begin{aligned}
+S_\theta(y\mid x)&=\frac{1}{n_y}\sum_{t=1}^{n_y}
+\log p_\theta(y_t\mid x,y_{<t}),\\
+\Delta&=S_\theta(y^+\mid x)-S_\theta(y^-\mid x).
+\end{aligned}
+\end{equation}
+E2 uses complete candidate targets, without the training-time target cutoff.
+A gap above $10^{-8}$ indicates positive preference; below $-10^{-8}$ indicates
+negative preference; ties receive half credit. This measures agreement with the
+teacher's intended labels, rather than verified factual accuracy. We analyze
+edit and length groups and estimate uncertainty by resampling dialogue clusters.

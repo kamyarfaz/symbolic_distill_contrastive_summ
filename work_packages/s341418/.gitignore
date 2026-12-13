@@ -6,5 +6,6 @@ __pycache__/
 *.pyc
 *.lockfile
 reference_artifacts/
+delivery/build/
 runs/**/checkpoints/
 pilot/**/checkpoints/

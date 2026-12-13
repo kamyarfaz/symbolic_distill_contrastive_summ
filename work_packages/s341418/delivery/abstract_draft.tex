@@ -1,0 +1,29 @@
+% WORKING DRAFT: currently supported by s341418 MLE evidence only.
+% Replace the explicit partial-evidence sentence with verified team findings
+% after all five packages arrive. This is not a final whole-team abstract.
+Dialogue summarization requires concise descriptions that preserve events and
+speaker relationships without introducing unsupported claims. Building on factual
+dialogue summarization through learning from large language models, our project
+studies how student capacity and training signals relate to summary quality,
+computational cost and sensitivity to factual errors. The experimental design
+compares human-reference maximum likelihood, sequence distillation, two contrastive
+objectives and a frozen-checkpoint reference condition under a common protocol.
+
+This draft reports the completed maximum-likelihood component; results for the
+other conditions remain to be incorporated. After excluding one exact overlap
+with the test set, we use 159 training dialogues, 20 development dialogues and
+20 held-out contrast-evaluation dialogues. FLAN-T5-small and FLAN-T5-base receive
+300 optimizer updates with seed 42, and development AlignScore selects their
+checkpoints. The first extension evaluates 819 generated summaries per model
+using AlignScore, UniEval and ROUGE alongside resource measurements and source-length
+analysis. Base achieves higher scores on all seven automatic quality measures:
+AlignScore increases from 0.767 to 0.811 and ROUGE-L from 0.366 to 0.408, while
+generation time increases from 0.470 to 0.656 seconds per example on the same GPU.
+The second extension compares full-summary normalized conditional likelihoods for
+60 intended-positive/corrupted pairs. Positive preference increases from 53/60 to
+56/60; the paired difference has a 95\% dialogue-cluster interval of zero to ten
+percentage points. Example analysis exposes speaker swaps, invented events and
+uncertain positive labels. Single-seed training, small subgroups and imperfect
+automatic metrics limit generalization. The completed component demonstrates a
+measured quality--resource trade-off while motivating careful interpretation of
+likelihood-based factual preference.
