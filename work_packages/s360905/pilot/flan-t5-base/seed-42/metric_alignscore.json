@@ -1,0 +1,56 @@
+{
+  "predictions_sha256": "ee7e5a723ef16248bc7b872426946cf2d687373706e035189b788cf83cc485d6",
+  "scores": [
+    {
+      "id": "d2a3071c6ee88ccb54a0ea6e4694e4d2a916f5b470ef34a56c33844cab36c3ed",
+      "alignscore": 0.8868733644485474
+    },
+    {
+      "id": "d3e9419e616c9e84ea6142347b4a2c9126ee26a3a2faf678c5c1bfb06d170081",
+      "alignscore": 0.9739389419555664
+    }
+  ],
+  "meta": {
+    "mode": "nli_sp",
+    "model": "roberta-base",
+    "checkpoint": {
+      "repo_id": "yzha/AlignScore",
+      "revision": "8509e78d25bb914939fc585c626500c9b2944249",
+      "checkpoint_sha256": "6aedb637f0596ab29baef91e94466a57f032e02feea654978518919fe0981607"
+    },
+    "backbone": {
+      "repo_id": "FacebookAI/roberta-base",
+      "revision": "e2da8e2f811d1448a5b465c236feacd80ffbac7b",
+      "weight_file": "model.safetensors",
+      "weight_sha256": "5bde1d28afb363d0103324efeb5afc8b2b397fe5e04beabb9b1ef355255ade81"
+    },
+    "source": {
+      "url": "https://github.com/yuh-zha/AlignScore.git",
+      "revision": "a0936d5afee642a46b22f6c02a163478447aa493"
+    },
+    "spacy_model": "3.7.1",
+    "batch_size": 1,
+    "software": {
+      "python": "3.11.17",
+      "platform": "Windows-10-10.0.26300-SP0",
+      "packages": {
+        "transformers": "4.30.2",
+        "tokenizers": "0.13.3",
+        "torch": "2.6.0",
+        "numpy": "1.26.4",
+        "sentencepiece": "0.2.0",
+        "safetensors": "0.5.3",
+        "scipy": "1.17.1",
+        "rouge-score": "0.1.2",
+        "pytorch-lightning": "1.9.5",
+        "spacy": "3.7.5",
+        "en-core-web-sm": "3.7.1",
+        "nltk": "3.9.1",
+        "matplotlib": "3.9.4"
+      }
+    },
+    "device": "cpu",
+    "scale": "0-1"
+  },
+  "wall_seconds_this_invocation": 18.18690480000805
+}

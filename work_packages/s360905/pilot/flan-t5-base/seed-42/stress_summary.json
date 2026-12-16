@@ -1,0 +1,39 @@
+{
+  "schema_version": "rawr-results-v1",
+  "student_id": "s360905",
+  "method": "paircontrast",
+  "protocol": "rawr-fast-2026-12-06",
+  "seed": 42,
+  "model": "google/flan-t5-base",
+  "pilot": true,
+  "run_id": "s360905__paircontrast__flan-t5-base__seed42__pilot",
+  "n_dialogues": 2,
+  "n_pairs": 6,
+  "overall": {
+    "count": 6,
+    "mean_gap": 0.42382538318634033,
+    "mean_preference": 0.8333333333333334
+  },
+  "bootstrap": null,
+  "bootstrap_seed": 2026,
+  "resamples": 0,
+  "bootstrap_unit": "dialogue",
+  "tie_tolerance": 1e-08,
+  "edit_bins": {
+    "low": {
+      "count": 0,
+      "mean_gap": null,
+      "mean_preference": null
+    },
+    "medium": {
+      "count": 2,
+      "mean_gap": 0.387474000453949,
+      "mean_preference": 1.0
+    },
+    "high": {
+      "count": 4,
+      "mean_gap": 0.442001074552536,
+      "mean_preference": 0.75
+    }
+  }
+}

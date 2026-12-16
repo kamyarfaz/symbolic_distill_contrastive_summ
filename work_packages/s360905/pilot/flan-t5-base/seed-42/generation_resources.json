@@ -1,0 +1,32 @@
+{
+  "predictions_sha256": "ee7e5a723ef16248bc7b872426946cf2d687373706e035189b788cf83cc485d6",
+  "generation_wall_seconds": 0.7672985999961384,
+  "seconds_per_example": 0.3836492999980692,
+  "generated_tokens_per_second": 50.82766995820959,
+  "generation_peak_gpu_bytes": 1230115328,
+  "generation_peak_gpu_reason": null,
+  "generation_hardware": {
+    "device": "cuda:0",
+    "gpu": "AMD Radeon RX 7900 XTX",
+    "cpu": "AMD Ryzen 7 7800X3D 8-Core Processor",
+    "threads": 6,
+    "precision": "float32",
+    "cuda_runtime": null,
+    "hip_runtime": "7.2.53211-158bd99533",
+    "software": {
+      "python": "3.12.15",
+      "platform": "Windows-11-10.0.26300-SP0",
+      "packages": {
+        "transformers": "4.57.3",
+        "tokenizers": "0.22.2",
+        "torch": "2.9.1+rocm7.2.1",
+        "numpy": "1.26.4",
+        "sentencepiece": "0.2.1",
+        "safetensors": "0.8.0",
+        "nltk": "3.9.1"
+      }
+    }
+  },
+  "batch_size": 1,
+  "warmup_count": 4
+}

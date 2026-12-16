@@ -1,0 +1,36 @@
+{
+  "training_wall_seconds": 35.609514099982334,
+  "development_seconds": 20.36363840001286,
+  "training_peak_gpu_bytes": 5463989248,
+  "training_peak_gpu_reason": null,
+  "training_hardware": {
+    "device": "cuda:0",
+    "gpu": "AMD Radeon RX 7900 XTX",
+    "cpu": "AMD Ryzen 7 7800X3D 8-Core Processor",
+    "threads": 6,
+    "precision": "float32",
+    "cuda_runtime": null,
+    "hip_runtime": "7.2.53211-158bd99533",
+    "software": {
+      "python": "3.12.15",
+      "platform": "Windows-11-10.0.26300-SP0",
+      "packages": {
+        "transformers": "4.57.3",
+        "tokenizers": "0.22.2",
+        "torch": "2.9.1+rocm7.2.1",
+        "numpy": "1.26.4",
+        "sentencepiece": "0.2.1",
+        "safetensors": "0.8.0",
+        "nltk": "3.9.1"
+      }
+    }
+  },
+  "trainable_parameters": 248759040,
+  "total_parameters": 248759040,
+  "generation_parameters": 247577856,
+  "projection_parameters": 1181184,
+  "model_weight_bytes": 995070104,
+  "generation_weight_bytes": 990345064,
+  "optimizer_updates": 1,
+  "dialogue_draws": 8
+}

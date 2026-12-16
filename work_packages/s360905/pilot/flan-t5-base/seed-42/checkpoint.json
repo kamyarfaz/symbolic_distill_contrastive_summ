@@ -1,0 +1,12 @@
+{
+  "update": 1,
+  "files": {
+    "config.json": "34b28c832b541160fdbf5e57acbbe585c5c602f6ecfdecb524fa7a7bac770301",
+    "generation_config.json": "b11865270fbffca0ff39067c2546f83ccc7b2d51266a4d3af117b5fa4aed0953",
+    "model.safetensors": "d01a7a424c60bbc1da0cda18297300dbbc9f82a94f29cc16f465f83c657824a9",
+    "projection.json": "e187f4c80c1530ed0413c883d27aa9fdd1e9fa28f352609385eefa15a62bbec1",
+    "projection.safetensors": "f1dabb5ea69ea082eb394b65d12439420173788ef2bc806a8a06c0e3fc44f8ec"
+  },
+  "location": "checkpoints/best",
+  "reproduce": "python work_packages/s360905/run.py pilot --model base --seed 42"
+}
