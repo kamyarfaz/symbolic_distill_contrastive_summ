@@ -1,0 +1,22 @@
+% Standalone paragraph and optional compact table for the shared IEEE report.
+% The main bibliography should include Zhu, Lau and Qi (COLING 2025).
+\paragraph{PairContrast}
+Following Zhu et al.\ (2025, Eq.~4), we combined token cross-entropy with a contrastive loss on decoder representations. Each draw assigned one of four positives to cross-entropy. We averaged valid decoder states before a two-layer tanh projection. Each remaining positive competed against five alternatives from its dialogue. We averaged six ordered positive pairs with unit temperature and loss weight.
+
+\emph{E1.} We trained FLAN-T5-small and base for 300 updates on 159 dialogues with seed 42. Development AlignScore selected updates 100 and 50, respectively. On 819 test dialogues, AlignScore rose from 0.758 to 0.819 and ROUGE-L from 0.319 to 0.361. Generation took 551 and 673 seconds on the same GPU. Base used 2.85 times as much peak training memory.
+
+\emph{E2.} Table~\ref{tab:paircontrast} compares length-normalized log likelihood with projected cosine separation. Base increased the mean gap by 0.144 nats per token (95\% paired bootstrap interval $[0.101,0.185]$). Its three additional wins came from two dialogues. The preference difference was five percentage points, with an interval of $[0.0,13.3]$ points from 2,000 dialogue resamples. On one video-sharing dialogue, small showed positive separation yet preferred two fabricated accounts. Teacher preferences therefore provide limited evidence about generated factuality. One seed and only 20 held-out dialogues limit generalization.
+
+\begin{table}[t]
+\centering
+\caption{PairContrast on 60 teacher pairs. Gap is positive minus negative log score in nats per token. Separation is the mean within-positive cosine minus the positive--negative cosine.}
+\label{tab:paircontrast}
+\begin{tabular}{lrrr}
+\hline
+Model & Wins & Gap & Separation \\
+\hline
+Small & 55/60 & 0.497 & 0.000133 \\
+Base & 58/60 & 0.641 & 0.000478 \\
+\hline
+\end{tabular}
+\end{table}
