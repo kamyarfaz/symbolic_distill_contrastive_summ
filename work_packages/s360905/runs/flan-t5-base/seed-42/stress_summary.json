@@ -1,0 +1,70 @@
+{
+  "schema_version": "rawr-results-v1",
+  "student_id": "s360905",
+  "method": "paircontrast",
+  "protocol": "rawr-fast-2026-12-06",
+  "seed": 42,
+  "model": "google/flan-t5-base",
+  "pilot": false,
+  "run_id": "s360905__paircontrast__flan-t5-base__seed42",
+  "n_dialogues": 20,
+  "n_pairs": 60,
+  "overall": {
+    "count": 60,
+    "mean_gap": 0.6413676927487055,
+    "mean_preference": 0.9666666666666667
+  },
+  "bootstrap": {
+    "gap": {
+      "mean": 0.6413676927487055,
+      "ci95": [
+        0.5236267030984163,
+        0.7524171579380831
+      ]
+    },
+    "preference": {
+      "mean": 0.9666666666666666,
+      "ci95": [
+        0.9166666666666666,
+        1.0
+      ]
+    }
+  },
+  "bootstrap_seed": 2026,
+  "resamples": 2000,
+  "bootstrap_unit": "dialogue",
+  "tie_tolerance": 1e-08,
+  "edit_bins": {
+    "low": {
+      "count": 2,
+      "mean_gap": 0.41283661127090454,
+      "mean_preference": 1.0
+    },
+    "medium": {
+      "count": 11,
+      "mean_gap": 0.6821395483883944,
+      "mean_preference": 1.0
+    },
+    "high": {
+      "count": 47,
+      "mean_gap": 0.6415500704278337,
+      "mean_preference": 0.9574468085106383
+    }
+  },
+  "base_minus_small": {
+    "gap": {
+      "mean": 0.14423664510250087,
+      "ci95": [
+        0.10085509414474168,
+        0.18470800191164016
+      ]
+    },
+    "preference": {
+      "mean": 0.05,
+      "ci95": [
+        0.0,
+        0.13333333333333336
+      ]
+    }
+  }
+}
