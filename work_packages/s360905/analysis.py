@@ -37,6 +37,25 @@ def interval_row(label, result):
     return row
 
 
+def diagnostics(size, log, reps, pairs):
+    """Distinguish signs of dialogue means, individual wins and ceiling effects."""
+    pred = rows(run_dir(size) / "predictions.jsonl")
+    return dict(model=size, n_dialogues=len(reps), n_pairs=len(pairs),
+                wins=sum(p["preference"] == 1 for p in pairs),
+                ties=sum(p["preference"] == .5 for p in pairs),
+                losses=sum(p["preference"] == 0 for p in pairs),
+                mean_pp=avg(r["positive_positive"] for r in reps),
+                mean_pn=avg(r["positive_negative"] for r in reps),
+                mean_representation_gap=avg(r["representation_gap"] for r in reps),
+                positive_cosine_gaps=sum(r["representation_gap"] > 0 for r in reps),
+                positive_mean_likelihood_gaps=sum(r["mean_likelihood_gap"] > 0 for r in reps),
+                same_sign=sum(r["representation_gap"] * r["mean_likelihood_gap"] > 0 for r in reps),
+                ce_first20=avg(x["ce"] for x in log[:20]), ce_last20=avg(x["ce"] for x in log[-20:]),
+                mean_contrast=avg(x["contrast"] for x in log),
+                mean_generated_tokens=avg(p["generated_tokens"] for p in pred),
+                at_token_limit=sum(p["generated_tokens"] == 128 for p in pred))
+
+
 def tables():
     e1, e2, bins, reps, logs, summaries = [], [], [], {}, {}, {}
     pairs = {}
@@ -65,6 +84,7 @@ def tables():
     for s in summaries.values():
         s["base_minus_small"] = paired
     records = {"e1.csv": e1, "e2.csv": e2, "edit_bins.csv": bins,
+               "diagnostics.csv": [diagnostics(k, logs[k], reps[k], pairs[k]) for k in SIZES],
                "representation.csv": reps["small"] + reps["base"]}
     return records, summaries, logs, reps, pairs
 
@@ -145,12 +165,12 @@ def example_text(reps, pairs):
              "Ranks refer to the numbered points in each panel of the representation figure. "
              "The same dialogue can rank highly for both models. All three original pairs are shown "
              "in source order. The gap is positive minus negative in nats per target token. "
-             "Positive and negative are the teacher's labels. The texts below are candidates supplied "
-             "to the model, not summaries it generated.", ""]
+             "Positive and negative are the teacher's labels. The model was given these candidates. "
+             "Whitespace is condensed only for display. Scoring uses the complete original texts.", ""]
     for key, ranked in selected.items():
         row = source[key]
         lines.extend(["## " + " and ".join(ranked), "", f"Dialogue ID `{key}`", "",
-                      "~~~text", row["dialogue"], "~~~", "",
+                      "~~~text", "\n".join(s.rstrip() for s in row["dialogue"].splitlines()), "~~~", "",
                       "| Model | Cosine difference | Mean likelihood gap | Positive / tie / negative |",
                       "| --- | ---: | ---: | ---: |"])
         scores = {}
@@ -163,8 +183,8 @@ def example_text(reps, pairs):
         for idx in range(3):
             lines.extend(["", f'**Pair {idx}**  ·  small {scores["small"][idx]["gap"]:+.5f}  ·  '
                           f'base {scores["base"][idx]["gap"]:+.5f}', "",
-                          "- Teacher positive — " + row["pos"][idx],
-                          "- Teacher negative — " + row["neg"][idx]])
+                          "- Teacher positive — " + " ".join(row["pos"][idx].split()),
+                          "- Teacher negative — " + " ".join(row["neg"][idx].split())])
         lines.extend(["", notes.get(key, "This selection needs a fresh reading of the source and scores."), ""])
     return "\n".join(lines)
 
