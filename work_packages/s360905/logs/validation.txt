@@ -1,0 +1,25 @@
+Local objective and schema checks on CPU. Fixtures are excluded from research results.
+Checked at 2026-12-16 12:08:33Z
+Environment from requirements-evaluation.lock.txt
+3.11.17 torch 2.6.0+cpu transformers 4.30.2
+uv pip check --python <environment-python>
+Checked 106 packages in 33ms
+All installed packages are compatible
+python -m pytest -q -p no:cacheprovider work_packages/s360905/test_package.py --disable-warnings --tb=short
+................                                                         [100%]
+16 passed in 6.51s
+exit 0
+Environment from requirements-radeon.lock.txt
+3.12.15 torch 2.9.1+rocm7.2.1 transformers 4.57.3
+uv pip check --python <environment-python>
+Checked 41 packages in 32ms
+All installed packages are compatible
+python -m pytest -q -p no:cacheprovider work_packages/s360905/test_package.py --disable-warnings --tb=short
+................                                                         [100%]
+16 passed in 7.71s
+exit 0
+
+Additional checks on 16 December 2026
+An independent run of the bootstrap gathered all three pair rows for each resampled dialogue, before averaging. It reproduced both per-size intervals and the two paired intervals to absolute tolerance 1e-12.
+The CLI checks for the selected updates and all 60 E2 pairs per size passed. The two prediction files each had 819 matching IDs and no empty candidates.
+Tectonic 0.17.0 compiled report.tex inside a minimal IEEEtran conference document using the default conference class, a Results section and the fragment. Exit 0. The rendered table and summary values were checked with pypdf. No unresolved references or overfull boxes.
