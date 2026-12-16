@@ -1,0 +1,2 @@
+# Windows x86_64, CPython 3.12.15, Radeon training, inference and UniEval
+-r requirements-radeon.lock.txt

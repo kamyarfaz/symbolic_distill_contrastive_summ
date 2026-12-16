@@ -1,0 +1,2 @@
+# UniEval on the training device. See README for the official source checkout.
+-r requirements-radeon.lock.txt
