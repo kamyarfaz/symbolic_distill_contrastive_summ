@@ -1,0 +1,44 @@
+{
+  "predictions_sha256": "fa455127a78f5afc72c03acfb724f95ed0606143d0410940cd73c8fc2bd7e4f5",
+  "scores": [
+    {
+      "id": "d2a3071c6ee88ccb54a0ea6e4694e4d2a916f5b470ef34a56c33844cab36c3ed",
+      "rouge1": 0.23076923076923078,
+      "rouge2": 0.0,
+      "rougeL": 0.15384615384615383
+    },
+    {
+      "id": "d3e9419e616c9e84ea6142347b4a2c9126ee26a3a2faf678c5c1bfb06d170081",
+      "rouge1": 0.5384615384615385,
+      "rouge2": 0.3333333333333333,
+      "rougeL": 0.5384615384615385
+    }
+  ],
+  "meta": {
+    "stemming": false,
+    "aggregation": "mean per-example F1",
+    "tokenizer": "rouge_score default",
+    "software": {
+      "python": "3.11.17",
+      "platform": "Windows-10-10.0.26300-SP0",
+      "packages": {
+        "transformers": "4.30.2",
+        "tokenizers": "0.13.3",
+        "torch": "2.6.0",
+        "numpy": "1.26.4",
+        "sentencepiece": "0.2.0",
+        "safetensors": "0.5.3",
+        "scipy": "1.17.1",
+        "rouge-score": "0.1.2",
+        "pytorch-lightning": "1.9.5",
+        "spacy": "3.7.5",
+        "en-core-web-sm": "3.7.1",
+        "nltk": "3.9.1",
+        "matplotlib": "3.9.4"
+      }
+    },
+    "device": "cpu",
+    "scale": "0-1"
+  },
+  "wall_seconds_this_invocation": 4.696446799993282
+}
