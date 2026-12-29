@@ -41,6 +41,9 @@ s359602 did not respond to the team and does not take part in the project. The r
 
 The label audit has four reviewers, one per dialogue, instead of a single reviewer. All other settings are unchanged. Mentions of five members or packages elsewhere in this plan now mean four members.
 
+Everyone contributes implementation, experiments and analysis to **both E1 and E2**, then supplies their own report text and contribution statement. Target workload is **40 focused hours each**, including shared final assembly; unattended computation is additional. Equal effort is an estimate, reviewed on 13 and 18 December.
+
+
 **30 December is the final internal deadline.** Deliver individual packages on 22 December so that peer review, recovery, report assembly and oral preparation fit before the final deadline. Use 25–27 December to recover missing required work and address review findings. This revision supersedes previous internal schedule dates, including those in the earlier team PDF plan. The professor's official submission rule remains separate.
 
 **Carry completed work forward.** The five assignments, equal-effort budget, data splits, model settings, evaluation rules and protocol identifiers remain unchanged. Review existing artifacts before scheduling remaining work; do not rerun completed experiments solely because the deadline moved. Each owner updates their own `status.md` with completed work, remaining tasks and the revised dates.
