@@ -7,6 +7,11 @@ Read [RESULTS.md](RESULTS.md) for the completed measured study and [status.md](s
 for command status. Both final runs and package acceptance checks passed on 6–7 December
 2026. A pilot is not a final experiment. Student review and group assembly remain.
 
+For all remaining assignments through 30 December, start with
+[the delivery record](delivery/README.md). It links the abstract/problem-statement
+drafts, peer-review procedure, oral rehearsal, local demo and source/results archive.
+Prepared materials do not mark student review or the final team report complete.
+
 ## Files and ownership
 
 - `data.py`: immutable input checksums, exact-overlap exclusion, deterministic 159/20/20 split, human-only MLE view.
@@ -194,7 +199,11 @@ legacy file is retained beneath the new snapshot rather than discarded.
 
 Progress reviews in the owner's Codex chat are scheduled every six hours under
 `dnlp-s341418-progress-check`. This is a local chat automation, not a GitHub Action or
-a dependency needed to reproduce the package. `check --stage complete` intentionally exits nonzero while experiments,
+a dependency needed to reproduce the package. Following the 12 December request,
+the task now continues remaining assigned delivery work through
+30 December, 18:00 Europe/Rome; its saved ACTIVE state, interval and cutoff were verified.
+See the delivery record for the scope and dependencies.
+`check --stage complete` intentionally exits nonzero while experiments,
 required analyses or report interpretations are missing. Unit-test fixtures are kept in
 temporary directories and are never exported as experiment results.
 
