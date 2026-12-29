@@ -36,6 +36,14 @@ Use the [results](RESULTS.md) and [source examples](analysis/examples.md) alongs
 - **SeqDistill** samples the human or teacher positives for token prediction.
 - **MarginContrast** encourages the likelihood of positives to exceed negatives by a margin.
 - **PairContrast** compares projected decoder states during training. E2 measures ordinary language-model likelihood separately.
-- **Frozen FLAN-T5** provides a no-update reference. Its owner also checks metric disagreement and audits labels.
+- **Frozen FLAN-T5** provides a no-update reference. Four team members now share the benchmark. The s360905 task compares the models' preferences with AlignScore.
 
-Before the group discussion, trace [one grouped draw](data.py), [the loss](method.py), [checkpoint selection](training.py) and [the bootstrap](stress.py). Then reproduce the Jackson calculation from the three printed gaps. For the later team milestones, review s359602's delivered package on 23–24 December and check the assembled results and conclusions on 28 December.
+Before the group discussion, trace [one grouped draw](data.py), [the loss](method.py), [checkpoint selection](training.py) and [the bootstrap](stress.py). Then reproduce the Jackson calculation from the three printed gaps. Check the [results review](results_review.md) against the assembled report.
+
+## Explaining the shared Frozen comparison
+
+“We scored the same two candidate texts in two ways. The frozen language model measures how likely each summary is given the dialogue. AlignScore estimates how strongly the dialogue supports the summary. Their scores use different units, so we compare which summary wins. For each size, the three diagonal cells count matches, including ties. We resample whole dialogues with the same draws for both sizes because three pairs share one source. Even agreement on the intended negative counts as a match. Neither the model nor the metric can replace a person checking the text.”
+
+The [automatic comparison](../frozen/metric_compare/README.md) uses frozen public checkpoints. PairContrast in the walkthrough above uses the separately fine-tuned checkpoints. Explain that difference before presenting any numbers.
+
+**What happened here?** AlignScore favored the intended positive in all 60 supplied pairs. That makes agreement numerically identical to the intended-positive rate. The frozen models agreed on 53/60 and 56/60 respectively. Three extra matches from three different dialogues give a five-point gain, but the paired interval runs from zero to ten percentage points. The sample cannot rule out no gain. These are preferences for supplied summaries, so avoid claiming 100% factual accuracy.

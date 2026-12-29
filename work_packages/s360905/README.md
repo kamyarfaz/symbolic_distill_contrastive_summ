@@ -4,6 +4,8 @@ This is the [Section 5.4 study](../../PROJECT_PLAN.md) for SAMSum. The question 
 
 Start with [the findings](RESULTS.md), [implementation notes](method_notes.md) and [the command record](status.md). The article fragment is [report.tex](report.tex). See [contribution.md](contribution.md) for attribution and [oral_notes.md](oral_notes.md) for a short walkthrough.
 
+The [29 December scope change](https://github.com/kamyarfaz/symbolic_distill_contrastive_summ/blob/81908a9ffcd4d96dae292daa21c8ff4d94650e49/PROJECT_PLAN.md#scope-change-29-december-2026) also assigns s360905 the [Frozen E2 metric comparison](../frozen/metric_compare/README.md). The [results and conclusions review](results_review.md) checks the available fine-tuned method fragments for assembly. The original PairContrast experiments are unchanged.
+
 | Evidence | Contents |
 | --- | --- |
 | [E1](analysis/e1.csv) | Seven quality means, selected update, training and generation resources |
