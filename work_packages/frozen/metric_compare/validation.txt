@@ -1,0 +1,63 @@
+RAWR Team 32 | s360905 | Frozen E2 comparison | 2026-12-29
+Scope checked against main at 81908a9ffcd4d96dae292daa21c8ff4d94650e49.
+The source_commit field is the base revision of the reused s360905 helpers.
+The inference source files and previous helpers are individually hashed in each run.
+No teammate Frozen stress exports were available on the checked branches.
+The two E2 reference runs are independent, public, zero-update replays.
+
+Working directory: repository root
+MC=work_packages/frozen/metric_compare
+Python 3.11.18, CPU FP32, 6 torch threads, seed 42. Installation and assets in README.md.
+uv pip check                             exit 0 (103 compatible packages)
+Input manifest and both data checksums matched. One overlap excluded.
+Public checkpoint checksums matched for both FLAN-T5 sizes, RoBERTa and AlignScore.
+Official AlignScore revision a0936d5afee642a46b22f6c02a163478447aa493
+NLTK punkt_tab.zip SHA-256 e57f64187974277726a3417ca6f181ec5403676c717672eef6a748a7b20e0106
+The backbone initialization warnings precede loading the verified Lightning checkpoint.
+The pinned adapter permits legacy Lightning hyperparameters for the verified checkpoint only.
+
+Executed commands (seconds include loading; no training or E1 generation timing)
+python "$MC/run.py" reference --model small --seed 42     exit 0      68.024 s
+python "$MC/run.py" reference --model base --seed 42      exit 0      84.371 s
+python "$MC/run.py" alignscore --seed 42                   exit 0     770.452 s
+python "$MC/run.py" metric-compare --seed 42               exit 0
+python "$MC/run.py" check --seed 42                        exit 0
+python "$MC/test_comparison.py" -v                         exit 0
+python "$MC/plot.py"                                       exit 0 (separate figure environment)
+
+Each model produced 60 full-target preference rows, all ID/index joins complete.
+Token-weighted likelihood matched model cross-entropy for each of 40 dialogue passes.
+Additional unbatched replay on the last stress dialogue, pair 1 (zero-based):
+small positive unbatched teacher-forcing difference 0.0
+small negative unbatched teacher-forcing difference 0.0
+base positive unbatched teacher-forcing difference 0.0
+base negative unbatched teacher-forcing difference 4.76837158203125e-07
+
+AlignScore returned 120 finite values on [0,1]. Both matrices total 60.
+Paired percentile intervals use 2,000 whole-dialogue draws with seed 2026.
+The direct 60-row resampling test reproduced all three intervals.
+Shuffled team input and one altered decision are temporary test cases only.
+A clean clone without weights reproduced the two CSVs, JSON report, PDF and PNG byte for byte.
+The previous PairContrast package separately passed 16 tests and check --stage exports.
+The human audit is excluded from these computational checks.
+
+test_cluster_bootstrap_against_explicit_resampling (__main__.ComparisonTests.test_cluster_bootstrap_against_explicit_resampling) ... ok
+test_duplicate_missing_miskeyed (__main__.ComparisonTests.test_duplicate_missing_miskeyed) ... ok
+test_empty_cells_and_paired_difference (__main__.ComparisonTests.test_empty_cells_and_paired_difference) ... ok
+test_invalid_score_preference_or_gap (__main__.ComparisonTests.test_invalid_score_preference_or_gap) ... ok
+test_order_invariance_and_tie_agreement (__main__.ComparisonTests.test_order_invariance_and_tie_agreement) ... ok
+test_refuse_to_overwrite_different_results (__main__.ComparisonTests.test_refuse_to_overwrite_different_results) ... ok
+test_run_identity (__main__.ComparisonTests.test_run_identity) ... ok
+test_split_from_hashed_files (__main__.ComparisonTests.test_split_from_hashed_files) ... ok
+test_tie_includes_both_boundaries (__main__.ComparisonTests.test_tie_includes_both_boundaries) ... ok
+test_published_counts_and_ci_from_individual_rows (__main__.ExportTests.test_published_counts_and_ci_from_individual_rows) ... ok
+test_reject_fine_tuned_or_wrong_size (__main__.ExportTests.test_reject_fine_tuned_or_wrong_size) ... ok
+test_team_path_joins_shuffled_scores_and_flags_changes (__main__.ExportTests.test_team_path_joins_shuffled_scores_and_flags_changes) ... ok
+
+----------------------------------------------------------------------
+Ran 12 tests in 0.471s
+
+OK
+
+A separate AlignScore spot check scored the minimum-gap pair and the last pair
+with the negative first. All four values matched the original scores exactly.
