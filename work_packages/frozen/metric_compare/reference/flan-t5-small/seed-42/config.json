@@ -1,0 +1,91 @@
+{
+  "schema_version": "rawr-results-v1",
+  "student_id": "s360905",
+  "seed": 42,
+  "seed_count": 1,
+  "protocol": "rawr-fast-2026-12-06",
+  "split_version": "rawr-2026-v2",
+  "source_files": {
+    "samsum_contrast_200.jsonl": "0d0ed8923cc2cd1066e58292b7d1f8c5b5af1fc68f67d4f127a66c2db5383020",
+    "samsum.test.json": "020c2fc43360a2c5d4655cf32e818f2ca48c3511dcd3a0433b74ebae19e2061f"
+  },
+  "n_dialogues": 20,
+  "n_pairs": 60,
+  "hardware": {
+    "device": "cpu",
+    "gpu": null,
+    "cpu": "x86_64",
+    "threads": 6,
+    "precision": "float32",
+    "cuda_runtime": null,
+    "hip_runtime": null,
+    "software": {
+      "python": "3.11.18",
+      "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+      "packages": {
+        "transformers": "4.30.2",
+        "tokenizers": "0.13.3",
+        "torch": "2.6.0+cpu",
+        "numpy": "1.26.4",
+        "sentencepiece": "0.2.0",
+        "safetensors": "0.5.3",
+        "scipy": "1.17.1",
+        "rouge-score": "0.1.2",
+        "pytorch-lightning": "1.9.5",
+        "spacy": "3.7.5",
+        "en-core-web-sm": "3.7.1",
+        "nltk": "3.9.1"
+      }
+    }
+  },
+  "source_commit": "b35c1d492505b7a8e34a32fa55d9d2a9cde53f35",
+  "helper_sha256": {
+    "assets.lock.json": "6dae774ad28895467826dd6b3218f1107e2b0aa34d941f84481007658f764011",
+    "config.json": "c875b27af9ab18c81311a9c894d40dd8450daa988031970d07c078ffd73485e1",
+    "common.py": "22c008aedeccbbe15f851b3d628960cc3cb9d4b480dc7e8027d3e7f1a854bfb0",
+    "method.py": "b27f38e5218e84317d5b03ef51046d640c6cede5989a78137e679f0134a4a00f",
+    "metric_worker.py": "cacf2914bfc94805ad33693f23461b32325edcc0716441dec7698fb4c32f4155",
+    "data.py": "08770e7e1227867312903837b540aa601327466466493817b2d4fc95b883dcc3",
+    "stress.py": "87bb85598c69d0ae518a58f8bd1ad3c7de112f991f3329e166927885b1e7df43",
+    "split_manifest.json": "1ad3da329eb44608df2551cc533f88bb72006e66a2b17d061dfe4469c3f934ca"
+  },
+  "scoring_code_sha256": {
+    "pairs.py": "aaf91df92544b627662feccd332b0ebee950f133d98986c96cb52aff151a2b26",
+    "scorers.py": "0503960ed591e587a2da2c505c9d9f03d4c5be6d603d2366ba2d40dd0b84da65"
+  },
+  "run_id": "s360905__frozen__flan-t5-small__seed42",
+  "method": "frozen",
+  "model": "google/flan-t5-small",
+  "pilot": false,
+  "role": "E2 comparison replay only, excluded from the team run directories",
+  "optimizer_steps": 0,
+  "selected_update": null,
+  "selected_checkpoint": null,
+  "model_revision": "0fc9ddf78a1e988dac52e2dac162b0ede4fd74ab",
+  "tokenizer_revision": "0fc9ddf78a1e988dac52e2dac162b0ede4fd74ab",
+  "tokenizer_files": {
+    "config.json": "439aa0fecf5a5546a1def68b1fc45e538e2c94528ce805378daf091e2bf6e4de",
+    "generation_config.json": "f5a1c7e2be8092018d8835128987edf0111637dd98e90599cc80310fef75d95a",
+    "special_tokens_map.json": "5c87151ef0f72a99d1f766a4c418bd2a1f90aaa30a8e22fe5eca9641daebb64f",
+    "spiece.model": "d60acb128cf7b7f2536e8f38a5b18a05535c9e14c7a355904270e15b0945ea86",
+    "tokenizer.json": "fe2ebbbbde2985be723e0ce18217853e4020c5e9d35bd07be2c27ab9d3ead57a",
+    "tokenizer_config.json": "fcde0f79bffda3688119c94330866a8fbf8de20ae65a8c492c9bd47c704655a0"
+  },
+  "weights": {
+    "repo_id": "google/flan-t5-small",
+    "revision": "0fc9ddf78a1e988dac52e2dac162b0ede4fd74ab",
+    "weight_file": "model.safetensors",
+    "weight_sha256": "495fa51e204676f1a857a9fc13c4c89f3f5ba9f480b898cebca02add25e6d749"
+  },
+  "settings": {
+    "prefix": "summarize: ",
+    "source_limit": 512,
+    "target_limit": null,
+    "include_eos": true,
+    "exclude_padding": true,
+    "score": "natural log per valid token",
+    "batch": "one dialogue, six candidates",
+    "precision": "float32"
+  },
+  "scores_sha256": "b8701ec0aa9398b7033ebd6b8006c31ca65fbeae5af3fd1cd29af6d260e420d5"
+}
