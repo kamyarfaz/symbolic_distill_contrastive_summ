@@ -3,7 +3,7 @@
 - **Team:** 32, RAWR
 - **Topic:** T2 — Text Summarization / Paraphrasing
 - **Member order:** s341418 → s351677 → s364094 → s360905 → s359602
-- **Revised:** 8 December 2026
+- **Revised:** 29 December 2026
 - **Independent work starts:** 6 December 2026, for all five members
 - **Individual packages due:** **22 December 2026, 18:00 Europe/Rome**
 - **Recovery window for required fixes:** **25–27 December 2026**
@@ -25,9 +25,21 @@ Everyone follows the fixed protocol in this document and exports results in the 
 | 2 | **s351677** | SeqDistill; output-length analysis; factual-error preference | Small + base fine-tuning | **22 Dec** |
 | 3 | **s364094** | MarginContrast; loss implementation; margin analysis | Small + base fine-tuning | **22 Dec** |
 | 4 | **s360905** | PairContrast; representation objective; representation/preference analysis | Small + base fine-tuning | **22 Dec** |
-| 5 | **s359602** | Frozen-model benchmark; metric disagreement; label audit | Small + base inference only | **22 Dec** |
+| 5 | ~~s359602~~ shared by the other four members | Frozen-model benchmark; metric disagreement; label audit (see scope change below) | Small + base inference only | **30 Dec** |
 
-Everyone contributes implementation, experiments and analysis to **both E1 and E2**, then supplies their own report text and contribution statement. Target workload is **40 focused hours each**, including shared final assembly; unattended computation is additional. Equal effort is an estimate, reviewed on 13 and 18 December.
+### Scope change, 29 December 2026
+
+s359602 did not respond to the team and does not take part in the project. The remaining four members share the Frozen benchmark (Section 5.5). Results go to `work_packages/frozen/`.
+
+| Task | Member |
+| --- | --- |
+| Frozen small and base: test summaries, quality scores, resources, stress test | s364094 |
+| AlignScore on the 60 stress pairs, compared with model preferences | s360905 |
+| Label audit of 30 pairs, split by dialogue | all four members |
+| Aggregation of all methods with confidence intervals | s341418 |
+| Audit summary and Section 5.5 report text | s351677 |
+
+The label audit has four reviewers, one per dialogue, instead of a single reviewer. All other settings are unchanged. Mentions of five members or packages elsewhere in this plan now mean four members.
 
 **30 December is the final internal deadline.** Deliver individual packages on 22 December so that peer review, recovery, report assembly and oral preparation fit before the final deadline. Use 25–27 December to recover missing required work and address review findings. This revision supersedes previous internal schedule dates, including those in the earlier team PDF plan. The professor's official submission rule remains separate.
 
