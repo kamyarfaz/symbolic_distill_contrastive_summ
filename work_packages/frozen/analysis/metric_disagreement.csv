@@ -1,0 +1,7 @@
+model,model_decision,alignscore_positive,alignscore_tie,alignscore_negative,total
+small,positive,53,0,0,53
+small,tie,0,0,0,0
+small,negative,7,0,0,7
+base,positive,56,0,0,56
+base,tie,0,0,0,0
+base,negative,4,0,0,4

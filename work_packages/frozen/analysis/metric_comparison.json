@@ -1,0 +1,67 @@
+{
+  "protocol": "rawr-fast-2026-12-06",
+  "split_version": "rawr-2026-v2",
+  "student_id": "s360905",
+  "seed": 42,
+  "likelihood_source": "independent frozen replay",
+  "runs": {
+    "small": {
+      "run_id": "s360905__frozen__flan-t5-small__seed42",
+      "scores_sha256": "b8701ec0aa9398b7033ebd6b8006c31ca65fbeae5af3fd1cd29af6d260e420d5",
+      "config_sha256": "c8c55857ebe4933203b6f45353ae2baeaedcd4059fb2e820a70428f94bd2ed0e"
+    },
+    "base": {
+      "run_id": "s360905__frozen__flan-t5-base__seed42",
+      "scores_sha256": "999f473252806ab9b5780c8fc34ae2716cd9101dd50f2b24d94c70ee46b73f6b",
+      "config_sha256": "431c30be16291468f4b07188ecc0a008ec9f33ebc35d5a50093ca24ebf379f29"
+    }
+  },
+  "alignscore_sha256": "90d3e98a153661c65a75133cd1b03275ca24a7fa263a2931787c585c1aa6e5c6",
+  "n_pairs": 60,
+  "n_dialogues": 20,
+  "decision": "positive if gap > epsilon, negative if gap < -epsilon, otherwise tie",
+  "epsilon": 1e-08,
+  "definition": "exact three-way match, including tie vs tie",
+  "rows": "frozen model",
+  "columns": "AlignScore",
+  "contrast": "base minus small",
+  "bootstrap": {
+    "unit": "whole dialogue",
+    "pairs_per_dialogue": 3,
+    "resamples": 2000,
+    "seed": 2026,
+    "generator": "NumPy default_rng PCG64",
+    "interval": "paired 95% percentile, linear interpolation"
+  },
+  "alignscore_counts": {
+    "positive": 60,
+    "tie": 0,
+    "negative": 0
+  },
+  "agreement": [
+    {
+      "comparison": "small",
+      "n_pairs": 60,
+      "matches": 53,
+      "rate": 0.8833333333333333,
+      "ci95_low": 0.8,
+      "ci95_high": 0.9666666666666667
+    },
+    {
+      "comparison": "base",
+      "n_pairs": 60,
+      "matches": 56,
+      "rate": 0.9333333333333333,
+      "ci95_low": 0.8666666666666667,
+      "ci95_high": 0.9833333333333333
+    },
+    {
+      "comparison": "base_minus_small",
+      "n_pairs": 60,
+      "matches": 3,
+      "rate": 0.05,
+      "ci95_low": 0.0,
+      "ci95_high": 0.1
+    }
+  ]
+}
