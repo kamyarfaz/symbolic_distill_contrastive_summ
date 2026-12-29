@@ -1,0 +1,5 @@
+analysis/alignscore_* text eol=lf
+analysis/metric_* text eol=lf
+analysis/metric_disagreement.png binary
+analysis/metric_disagreement.pdf binary
+metric_compare/** text eol=lf
